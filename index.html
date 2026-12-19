@@ -228,7 +228,36 @@ document.getElementById("logoutButton")
   message.textContent = "You have signed out.";
 });
 
-async function restoreSession() {
+async function const menu = document.getElementById("managementMenu");
+const content = document.getElementById("managementContent");
+
+menu.addEventListener("click", function(event) {
+  const button = event.target.closest("button[data-page]");
+
+  if (!button) return;
+
+  const pages = {
+    overview: ["Dashboard Overview", "Welcome to APEX Volleyball Club."],
+    players: ["Player Management", "Player registration and player records."],
+    coaches: ["Coach Management", "Manage club coaches and assignments."],
+    attendance: ["Attendance", "Record and monitor training attendance."],
+    payments: ["Payments", "Manage registration fees and club dues."],
+    training: ["Training Schedule", "Manage training dates, times and venues."],
+    matches: ["Matches", "Manage fixtures, results and MVPs."],
+    announcements: ["Announcements", "Publish important club information."],
+    statistics: ["Statistics", "View club and player performance."]
+  };
+
+  const page = pages[button.dataset.page];
+
+  if (!page) return;
+
+  content.innerHTML = 
+    <h3>${page[0]}</h3>
+    <p>${page[1]}</p>
+    <p>Module ready for development.</p>
+  ;
+});{
   const { data, error } = await client.auth.getSession();
 
   if (error) {
