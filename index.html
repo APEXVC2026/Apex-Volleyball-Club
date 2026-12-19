@@ -3,708 +3,596 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071a38">
-<title>APEX Volleyball Club | Greater Heights</title>
+<title>APEX Volleyball Club</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 :root {
   --navy:#071a38;
-  --navy2:#0d2850;
-  --blue:#087cff;
-  --gold:#d7b56d;
+  --navy2:#102b50;
+  --gold:#d6ad45;
+  --gold2:#f2d47d;
   --white:#ffffff;
-  --bg:#f1f5fb;
+  --light:#f3f6fa;
+  --ink:#17243a;
   --muted:#718096;
-  --border:#dce4ef;
-  --danger:#c93636;
-  --success:#16834b;
+  --line:#e1e7ef;
+  --red:#c93636;
+  --green:#16834a;
+  --shadow:0 12px 35px rgba(7,26,56,.10);
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#17243a}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;font-weight:700}
-header{
-  background:linear-gradient(120deg,var(--navy),#123c70);
-  color:white;padding:17px 22px;display:flex;
-  align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;border-bottom:3px solid var(--gold)
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:var(--light);
 }
-.brand{display:flex;align-items:center;gap:12px}
-.logo{font-size:29px;font-weight:900;letter-spacing:3px;color:var(--gold)}
-.brand small{display:block;font-size:11px;letter-spacing:2px}
-header button{background:var(--gold);color:var(--navy)}
-.primary{background:var(--blue);color:white}
-.gold{background:var(--gold);color:var(--navy)}
-.secondary{background:#e6edf7;color:var(--navy)}
-.danger{background:#ffe5e5;color:#a51e1e}
-.hidden{display:none!important}
-main{max-width:1200px;margin:25px auto;padding:0 16px}
-.panel{
-  background:white;border:1px solid var(--border);
-  border-radius:14px;padding:22px;margin-bottom:18px;
-  box-shadow:0 5px 20px #071a380a
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+button:disabled {opacity:.55;cursor:not-allowed}
+.hidden {display:none!important}
+.muted {color:var(--muted)}
+.gold {color:var(--gold)}
+.container {width:min(1180px,94%);margin:auto}
+.btn {
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;padding:12px 18px;border:0;border-radius:9px;
+  background:var(--gold);color:var(--navy);font-weight:700;
 }
-h1,h2,h3{color:var(--navy)}
-h1{font-size:28px}
-.subtitle{color:var(--muted);line-height:1.5}
-label{display:block;font-weight:700;font-size:13px;margin:13px 0 6px}
-input,select,textarea{
-  width:100%;border:1px solid var(--border);
-  border-radius:8px;padding:12px;background:white;outline:none
+.btn:hover {filter:brightness(.96)}
+.btn-dark {background:var(--navy);color:white}
+.btn-outline {
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);
 }
-input:focus,select:focus,textarea:focus{border-color:var(--blue)}
-textarea{min-height:90px;resize:vertical}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.nav button{background:white;color:var(--navy);border:1px solid var(--border)}
-.nav button.active{background:var(--navy);color:white}
-.status{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#edf2f7}
-.status.pending{background:#fff2d5;color:#8a5b00}
-.status.approved,.status.active{background:#dff7e9;color:#126b3e}
-.status.rejected,.status.suspended{background:#ffe5e5;color:#a51e1e}
-.item{border:1px solid var(--border);border-radius:10px;padding:15px;margin:10px 0}
-.item h3{margin:0 0 8px}
-.muted{color:var(--muted);font-size:13px}
-#message{padding:12px;border-radius:8px;margin:12px 0;display:none}
-#message.error{display:block;background:#ffe5e5;color:#a51e1e}
-#message.success{display:block;background:#e0f7e9;color:#126b3e}
-.hero{
-  background:linear-gradient(120deg,#071a38ee,#0d2850dd),
-  radial-gradient(circle at 80% 20%,#d7b56d55,transparent 40%);
-  color:white;border-radius:16px;padding:35px 25px;margin-bottom:20px
+.card {
+  background:white;border:1px solid var(--line);
+  border-radius:14px;padding:20px;box-shadow:var(--shadow);
 }
-.hero h1{color:var(--gold);font-size:34px;margin:0 0 10px}
-.hero p{line-height:1.6;max-width:650px}
-.photo-preview{
-  width:110px;height:110px;object-fit:cover;
-  border-radius:12px;border:2px solid var(--gold);margin-top:10px
+.field {margin:0 0 15px}
+.field label {
+  display:block;margin-bottom:7px;font-size:13px;
+  font-weight:700;color:var(--navy);
 }
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:11px;border-bottom:1px solid var(--border)}
-@media(max-width:650px){
-  .grid{grid-template-columns:1fr}
-  header{align-items:flex-start}
-  .hero h1{font-size:27px}
-  .panel{padding:16px}
-  table{font-size:12px}
+.field input,.field select,.field textarea {
+  width:100%;padding:12px;border:1px solid var(--line);
+  border-radius:8px;background:white;color:var(--ink);
+  outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(214,173,69,.15);
+}
+.field textarea {min-height:90px;resize:vertical}
+.grid {display:grid;gap:18px}
+.grid-2 {grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3 {grid-template-columns:repeat(3,minmax(0,1fr))}
+.section-title {color:var(--navy);margin:0 0 18px}
+.action-row {display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.status {
+  display:inline-block;padding:5px 10px;border-radius:20px;
+  font-size:12px;font-weight:700;background:#edf1f6;
+}
+.status.pending {background:#fff4d7;color:#805c00}
+.status.approved {background:#e1f5e9;color:#176b3b}
+.status.rejected {background:#fde7e7;color:#a52626}
+.site-header {
+  position:sticky;top:0;z-index:20;
+  background:var(--navy);color:white;
+  border-bottom:2px solid var(--gold);
+}
+.header-inner {
+  min-height:72px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.brand {display:flex;align-items:center;gap:12px}
+.brand-mark {
+  width:46px;height:46px;border:2px solid var(--gold);
+  border-radius:50%;display:grid;place-items:center;
+  color:var(--gold);font-weight:900;font-size:17px;
+}
+.brand-name {font-weight:900;letter-spacing:1px}
+.brand-tag {font-size:10px;color:var(--gold2);letter-spacing:2px}
+.hero {
+  min-height:470px;display:flex;align-items:center;
+  color:white;background:
+  linear-gradient(90deg,rgba(4,17,38,.94),rgba(4,17,38,.45)),
+  url("images/attack.jpg") center/cover no-repeat;
+}
+.hero-content {max-width:650px;padding:65px 0}
+.hero h1 {font-size:clamp(36px,6vw,66px);margin:0 0 14px}
+.hero p {font-size:17px;line-height:1.7;color:#e4eaf3}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.auth-wrap {
+  min-height:75vh;display:grid;place-items:center;padding:35px 15px;
+  background:linear-gradient(135deg,var(--navy),#193c65);
+}
+.auth-card {width:min(460px,100%);padding:28px}
+.auth-tabs {display:flex;gap:8px;margin-bottom:20px}
+.auth-tabs button {flex:1}
+.app-shell {min-height:100vh;display:flex}
+.sidebar {
+  width:250px;flex-shrink:0;background:var(--navy);
+  color:white;padding:20px 13px;
+}
+.sidebar .brand {padding:4px 8px 22px}
+.nav-link {
+  width:100%;display:block;text-align:left;padding:12px 13px;
+  margin:3px 0;border:0;border-radius:8px;
+  color:#e6edf7;background:transparent;
+}
+.nav-link:hover,.nav-link.active {
+  background:var(--navy2);color:var(--gold2);
+}
+.main-area {min-width:0;flex:1}
+.app-topbar {
+  min-height:68px;background:white;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 22px;gap:12px;
+}
+.page-content {padding:24px;max-width:1500px;margin:auto}
+.module {display:none}
+.module.active {display:block}
+.stat-card {border-left:4px solid var(--gold)}
+.stat-number {font-size:28px;font-weight:900;color:var(--navy)}
+.table-wrap {overflow-x:auto;background:white;border-radius:12px}
+table {width:100%;border-collapse:collapse;min-width:580px}
+th,td {padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+th {background:#f5f7fa;color:var(--navy)}
+.toast-root {
+  position:fixed;right:15px;bottom:15px;z-index:1000;
+  display:grid;gap:8px;
+}
+.toast {
+  padding:13px 17px;border-radius:9px;color:white;
+  background:var(--navy);box-shadow:var(--shadow);max-width:330px;
+}
+.toast.error {background:var(--red)}
+.toast.success {background:var(--green)}
+.photo-preview {
+  width:110px;height:110px;border-radius:12px;
+  object-fit:cover;background:#edf1f6;
+}
+.menu-toggle {display:none}
+@media(max-width:850px) {
+  .sidebar {
+    position:fixed;top:0;bottom:0;left:-270px;z-index:50;
+    transition:left .25s;overflow-y:auto;
+  }
+  .sidebar.open {left:0}
+  .menu-toggle {display:inline-flex}
+  .grid-3 {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+  .grid-2,.grid-3 {grid-template-columns:1fr}
+  .page-content {padding:15px}
+  .auth-card {padding:20px}
+  .hero {min-height:420px}
+  .hero-content {padding:45px 0}
+  .app-topbar {padding:10px 13px}
 }
 </style>
 </head>
-
 <body>
-<header>
-  <div class="brand">
-    <div class="logo">APEX</div>
-    <div>
-      <strong>VOLLEYBALL CLUB</strong>
-      <small>APEX — GREATER HEIGHTS</small>
+  
+<header class="site-header" id="publicHeader">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="brand-mark">AVC</div>
+      <div>
+        <div class="brand-name">APEX VOLLEYBALL CLUB</div>
+        <div class="brand-tag">GREATER HEIGHTS</div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-outline" onclick="showAuth('login')">Login</button>
+      <button class="btn" onclick="showAuth('register')">Join AVC</button>
     </div>
   </div>
-  <button id="logoutBtn" class="hidden" onclick="logout()">Sign Out</button>
 </header>
 
-<main>
-<div id="message"></div>
-
-<section id="authSection">
-  <div class="hero">
-    <h1>APEX — GREATER HEIGHTS</h1>
-    <p>Welcome to the official APEX Volleyball Club management platform. Connect with the club, manage your membership and follow club activities.</p>
-  </div>
-
-  <div class="panel">
-    <h2>Member Login</h2>
-    <form id="loginForm">
-      <label>Email address</label>
-      <input id="loginEmail" type="email" required>
-      <label>Password</label>
-      <input id="loginPassword" type="password" required>
-      <div class="actions">
-        <button class="primary" type="submit">Sign In</button>
-        <button class="secondary" type="button" onclick="showSignup()">Create Account</button>
+<main id="publicView">
+  <section class="hero">
+    <div class="container hero-content">
+      <p class="gold"><strong>APEX — GREATER HEIGHTS</strong></p>
+      <h1>One Team.<br>One Vision.<br>Greater Heights.</h1>
+      <p>
+        Welcome to APEX Volleyball Club, Awka.
+        Building skill, discipline, teamwork and excellence
+        through the game of volleyball.
+      </p>
+      <div class="hero-actions">
+        <button class="btn" onclick="showAuth('register')">Become a Member</button>
+        <button class="btn btn-outline" onclick="showAuth('login')">Member Login</button>
       </div>
-    </form>
-  </div>
-
-  <div id="signupPanel" class="panel hidden">
-    <h2>Create Your APEX Account</h2>
-    <p class="subtitle">Create one account. Your approved roles can be added to the same account.</p>
-    <form id="signupForm">
-      <label>Email address</label>
-      <input id="signupEmail" type="email" required>
-      <label>Password</label>
-      <input id="signupPassword" type="password" minlength="8" required>
-      <label>Confirm password</label>
-      <input id="signupConfirm" type="password" minlength="8" required>
-      <div class="actions">
-        <button class="primary" type="submit">Create Account</button>
-        <button class="secondary" type="button" onclick="showLogin()">Back to Login</button>
-      </div>
-    </form>
-  </div>
-</section>
-
-<section id="applicationSection" class="hidden">
-  <div class="panel">
-    <h2>APEX Role Application</h2>
-    <p class="subtitle">Select the role you are applying for. Selecting a role does not grant access. All applications require approval.</p>
-    <form id="applicationForm">
-      <label>Requested role</label>
-      <select id="requestedRole" required>
-        <option value="">Select a role</option>
-        <option value="player">Player</option>
-        <option value="coach">Coach</option>
-        <option value="executive">Executive</option>
-        <option value="admin">Administrator</option>
-      </select>
-
-      <h3>Personal Profile</h3>
-      <div class="grid">
-        <div><label>Full legal name</label><input id="fullName" required></div>
-        <div><label>Also Known As (optional)</label><input id="aka"></div>
-        <div><label>Phone number</label><input id="phone" required></div>
-        <div><label>Date of birth</label><input id="dob" type="date"></div>
-        <div>
-          <label>Gender</label>
-          <select id="gender">
-            <option value="">Select</option>
-            <option>Male</option><option>Female</option><option>Other</option>
-          </select>
-        </div>
-        <div><label>State</label><input id="state"></div>
-        <div><label>Local Government Area</label><input id="lga"></div>
-        <div><label>Email</label><input id="profileEmail" type="email"></div>
-      </div>
-
-      <label>Residential address</label>
-      <textarea id="address"></textarea>
-      <div class="grid">
-        <div><label>Emergency contact name</label><input id="emergencyName"></div>
-        <div><label>Emergency contact phone</label><input id="emergencyPhone"></div>
-      </div>
-
-      <div id="photoSection">
-        <label>Passport photograph</label>
-        <p class="muted">Upload a clear face photograph with good lighting and a plain background. JPEG, PNG or WebP, maximum 5 MB.</p>
-        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
-        <img id="photoPreview" class="photo-preview hidden" alt="Photo preview">
-      </div>
-
-      <div id="roleFields"></div>
-      <div class="actions">
-        <button type="submit" class="primary">Submit Application</button>
-        <button type="button" class="secondary" onclick="showDashboard()">Cancel</button>
-      </div>
-    </form>
-  </div>
-</section>
-<section id="dashboardSection" class="hidden">
-  <div class="dashboard-header">
-    <div>
-      <h2>Club Management Center</h2>
-      <p id="welcomeMessage">Welcome to APEX Volleyball Club.</p>
     </div>
-    <button type="button" class="btn btn-danger" id="logoutBtn">
-      Log Out
-    </button>
-  </div>
+  </section>
 
-  <div class="dashboard-grid">
-    <button class="dashboard-card" data-page="overviewPage">
-      <span class="card-icon">🏠</span>
-      <strong>Overview</strong>
-      <small>Club dashboard</small>
-    </button>
+  <section class="container" style="padding:45px 0">
+    <h2 class="section-title">The AVC Spirit</h2>
+    <p class="muted">Skill. Discipline. Teamwork. Excellence.</p>
+    <div class="grid grid-3" style="margin-top:22px">
+      <img src="images/attack.jpg" alt="Volleyball attacking action"
+        style="width:100%;height:220px;object-fit:cover;border-radius:12px">
+      <img src="images/blocking.jpg" alt="Volleyball blocking action"
+        style="width:100%;height:220px;object-fit:cover;border-radius:12px">
+      <img src="images/defence.jpg" alt="Volleyball defensive action"
+        style="width:100%;height:220px;object-fit:cover;border-radius:12px">
+      <img src="images/serving.jpg" alt="Volleyball serving action"
+        style="width:100%;height:220px;object-fit:cover;border-radius:12px">
+      <img src="images/team-huddle.jpg" alt="Volleyball team huddle"
+        style="width:100%;height:220px;object-fit:cover;border-radius:12px">
+    </div>
+  </section>
 
-    <button class="dashboard-card" data-page="playersPage">
-      <span class="card-icon">🏐</span>
-      <strong>Players</strong>
-      <small>View club players</small>
-    </button>
+  <section class="container" style="padding:10px 0 50px">
+    <div class="card" style="text-align:center">
+      <h2 class="section-title">Become Part of AVC</h2>
+      <p class="muted">
+        Create your account, complete your profile and
+        submit your membership application for review.
+      </p>
+      <button class="btn" onclick="showAuth('register')">Register Now</button>
+    </div>
+  </section>
+</main>
 
-    <button class="dashboard-card" data-page="applicationsPage">
-      <span class="card-icon">📋</span>
-      <strong>Applications</strong>
-      <small>Review role requests</small>
-    </button>
-
-    <button class="dashboard-card" data-page="rolesPage">
-      <span class="card-icon">🛡️</span>
-      <strong>My Roles</strong>
-      <small>View assigned roles</small>
-    </button>
-  </div>
-
-  <div id="dashboardContent">
-
-    <section id="overviewPage" class="dashboard-page">
-      <h3>Club Overview</h3>
-      <p>Welcome to the APEX Volleyball Club management platform.</p>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span>Players</span>
-          <strong id="playerCount">—</strong>
-        </div>
-        <div class="stat-card">
-          <span>Pending Applications</span>
-          <strong id="applicationCount">—</strong>
-        </div>
-        <div class="stat-card">
-          <span>My Roles</span>
-          <strong id="myRoleCount">—</strong>
-        </div>
+<section id="authView" class="auth-wrap hidden">
+  <div class="card auth-card">
+    <div class="brand" style="justify-content:center;margin-bottom:22px">
+      <div class="brand-mark">AVC</div>
+      <div>
+        <div class="brand-name">APEX VOLLEYBALL CLUB</div>
+        <div class="brand-tag">GREATER HEIGHTS</div>
       </div>
-    </section>
+    </div>
 
-    <section id="playersPage" class="dashboard-page hidden">
-      <h3>Player Management</h3>
-      <p>Registered APEX players.</p>
+    <div class="auth-tabs">
+      <button id="loginTab" class="btn" type="button"
+        onclick="switchAuthTab('login')">Login</button>
+      <button id="registerTab" class="btn btn-outline" type="button"
+        onclick="switchAuthTab('register')">Register</button>
+    </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Player</th>
-              <th>Position</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="playersTableBody">
-            <tr>
-              <td colspan="3">Loading players...</td>
-            </tr>
-          </tbody>
-        </table>
+    <form id="loginForm">
+      <h2 class="section-title">Member Login</h2>
+      <div class="field">
+        <label for="loginEmail">Email Address</label>
+        <input id="loginEmail" type="email" required autocomplete="email">
       </div>
-    </section>
-
-    <section id="applicationsPage" class="dashboard-page hidden">
-      <h3>Role Applications</h3>
-      <p>Review and process submitted role applications.</p>
-
-      <div id="applicationsNotice" class="notice">
-        Application review is available to authorized administrators.
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required
+          autocomplete="current-password">
       </div>
+      <button class="btn btn-dark" type="submit" style="width:100%">
+        Login
+      </button>
+      <button class="btn btn-outline" type="button"
+        style="width:100%;margin-top:10px" onclick="resetPassword()">
+        Forgot Password?
+      </button>
+    </form>
 
-      <div id="applicationsList">
-        <p>No applications loaded.</p>
+    <form id="registerForm" class="hidden">
+      <h2 class="section-title">Create Your Account</h2>
+      <div class="field">
+        <label for="registerName">Full Name</label>
+        <input id="registerName" type="text" required
+          autocomplete="name">
       </div>
-    </section>
-
-    <section id="rolesPage" class="dashboard-page hidden">
-      <h3>My Assigned Roles</h3>
-      <div id="myRolesList">
-        <p>Loading your roles...</p>
+      <div class="field">
+        <label for="registerEmail">Email Address</label>
+        <input id="registerEmail" type="email" required
+          autocomplete="email">
       </div>
-    </section>
+      <div class="field">
+        <label for="registerPassword">Create Password</label>
+        <input id="registerPassword" type="password" required
+          minlength="8" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="registerConfirmPassword">Confirm Password</label>
+        <input id="registerConfirmPassword" type="password" required
+          minlength="8" autocomplete="new-password">
+      </div>
+      <button class="btn" type="submit" style="width:100%">
+        Create Account
+      </button>
+    </form>
 
+    <p id="authMessage" class="muted" role="status"
+      style="margin-top:15px"></p>
+    <button class="btn btn-outline" type="button"
+      style="width:100%;margin-top:10px"
+      onclick="showPublicHome()">Back to Homepage</button>
   </div>
 </section>
+
+<div id="appView" class="app-shell hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">AVC</div>
+      <div>
+        <div class="brand-name">APEX AVC</div>
+        <div class="brand-tag">GREATER HEIGHTS</div>
+      </div>
+    </div>
+
+    <button class="nav-link" data-page="dashboard">Dashboard</button>
+    <button class="nav-link" data-page="myprofile">My Profile</button>
+    <button class="nav-link" data-page="applications">My Applications</button>
+    <button class="nav-link" data-page="membership">Membership Card</button>
+    <button class="nav-link" data-page="players">Players</button>
+    <button class="nav-link" data-page="coaches">Coaches</button>
+    <button class="nav-link" data-page="executives">Executives</button>
+    <button class="nav-link admin-only" data-page="administrators">Administrators</button>
+    <button class="nav-link" data-page="teams">Teams</button>
+    <button class="nav-link" data-page="matches">Matches</button>
+    <button class="nav-link" data-page="training">Training</button>
+    <button class="nav-link" data-page="attendance">Attendance</button>
+    <button class="nav-link" data-page="statistics">Statistics</button>
+    <button class="nav-link" data-page="scouting">Scouting</button>
+    <button class="nav-link" data-page="announcements">Announcements</button>
+    <button class="nav-link" data-page="messages">Messages</button>
+    <button class="nav-link" data-page="payments">Payments</button>
+    <button class="nav-link admin-only" data-page="roleapplications">Role Applications</button>
+    <button class="nav-link admin-only" data-page="permissions">Permissions</button>
+    <button class="nav-link admin-only" data-page="audit">Audit Log</button>
+
+    <button class="nav-link" onclick="logoutUser()">Sign Out</button>
+  </aside>
+
+  <div class="main-area">
+    <header class="app-topbar">
+      <button class="btn btn-dark menu-toggle"
+        onclick="toggleSidebar()">Menu</button>
+      <h3 id="pageTitle">Dashboard</h3>
+      <div>
+        <strong id="topUserName">Member</strong>
+        <div class="muted" id="topUserRole">Applicant</div>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <section id="page-dashboard" class="module active">
+        <h2 class="section-title">Welcome to AVC</h2>
+        <h3 id="welcomeName">Welcome, Member</h3>
+        <div class="grid grid-3">
+          <div class="card stat-card">
+            <p class="muted">Approved Roles</p>
+            <div class="stat-number" id="statRoles">0</div>
+          </div>
+          <div class="card stat-card">
+            <p class="muted">Applications</p>
+            <div class="stat-number" id="statApplications">0</div>
+          </div>
+          <div class="card stat-card">
+            <p class="muted">Membership</p>
+            <div class="stat-number" id="statMembership">Pending</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3>Club Announcements</h3>
+          <div id="dashboardAnnouncements">Welcome to APEX Volleyball Club.</div>
+        </div>
+      </section>
+
+      <section id="page-myprofile" class="module">
+        <div class="card">
+          <h2 class="section-title">My Profile</h2>
+          <form id="profileForm">
+            <div class="grid grid-2">
+              <div class="field">
+                <label>Full Name</label>
+                <input id="profileFullName" required>
+              </div>
+              <div class="field">
+                <label>Also Known As (AKA)</label>
+                <input id="profileAka">
+              </div>
+              <div class="field">
+                <label>Date of Birth</label>
+                <input id="profileDob" type="date">
+              </div>
+              <div class="field">
+                <label>Gender</label>
+                <select id="profileGender">
+                  <option value="">Select</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Phone</label>
+                <input id="profilePhone" type="tel">
+              </div>
+              <div class="field">
+                <label>Email</label>
+                <input id="profileEmail" type="email" readonly>
+              </div>
+              <div class="field">
+                <label>Address</label>
+                <input id="profileAddress">
+              </div>
+              <div class="field">
+                <label>State</label>
+                <input id="profileState">
+              </div>
+              <div class="field">
+                <label>Local Government Area</label>
+                <input id="profileLga">
+              </div>
+              <div class="field">
+                <label>Emergency Contact</label>
+                <input id="profileEmergency">
+              </div>
+            </div>
+            <button class="btn" type="submit">Save Profile</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="page-applications" class="module">
+        <div class="card">
+          <h2 class="section-title">My Role Applications</h2>
+          <form id="roleApplicationForm">
+            <div class="field">
+              <label>Choose Requested Role</label>
+              <select id="requestedRole" required>
+                <option value="">Select a role</option>
+                <option value="player">Player</option>
+                <option value="coach">Coach</option>
+                <option value="executive">Executive</option>
+                <option value="admin">Administrator</option>
+              </select>
+            </div>
+            <div id="roleSpecificFields"></div>
+            <div class="field">
+              <label>Passport Photograph (required)</label>
+              <input id="applicationPhoto" type="file"
+                accept="image/jpeg,image/png,image/webp" required>
+            </div>
+            <button class="btn" id="submitApplicationButton" type="submit">
+              Submit Application
+            </button>
+          </form>
+          <hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
+          <h3>Application History</h3>
+          <div id="myApplicationsList">No applications loaded.</div>
+        </div>
+      </section>
+
+      <section id="page-membership" class="module">
+        <div class="card">
+          <h2 class="section-title">Membership Card</h2>
+          <div id="membershipCardArea">
+            Membership cards become available after approval and card issuance.
+          </div>
+        </div>
+      </section>
+
+      <section id="page-players" class="module"><div class="card"><h2>Players</h2><div id="playersList"></div></div></section>
+      <section id="page-coaches" class="module"><div class="card"><h2>Coaches</h2><div id="coachesList"></div></div></section>
+      <section id="page-executives" class="module"><div class="card"><h2>Executives</h2><div id="executivesList"></div></div></section>
+      <section id="page-administrators" class="module"><div class="card"><h2>Administrators</h2><div id="administratorsList"></div></div></section>
+      <section id="page-teams" class="module"><div class="card"><h2>Teams</h2><div id="teamsList"></div></div></section>
+      <section id="page-matches" class="module"><div class="card"><h2>Matches</h2><div id="matchesList"></div></div></section>
+      <section id="page-training" class="module"><div class="card"><h2>Training</h2><div id="trainingList"></div></div></section>
+      <section id="page-attendance" class="module"><div class="card"><h2>Attendance</h2><div id="attendanceList"></div></div></section>
+      <section id="page-statistics" class="module"><div class="card"><h2>Statistics</h2><div id="statisticsList"></div></div></section>
+      <section id="page-scouting" class="module"><div class="card"><h2>Scouting</h2><div id="scoutingList"></div></div></section>
+      <section id="page-announcements" class="module"><div class="card"><h2>Announcements</h2><div id="announcementsList"></div></div></section>
+      <section id="page-messages" class="module"><div class="card"><h2>Messages</h2><div id="messagesList"></div></div></section>
+      <section id="page-payments" class="module"><div class="card"><h2>Payments</h2><div id="paymentsList"></div></div></section>
+
+      <section id="page-roleapplications" class="module">
+        <div class="card">
+          <h2>Role Application Reviews</h2>
+          <div id="roleApplications"></div>
+        </div>
+      </section>
+      <section id="page-permissions" class="module"><div class="card"><h2>Administrator Permissions</h2><div id="permissionsList"></div></div></section>
+      <section id="page-audit" class="module"><div class="card"><h2>Club Audit Log</h2><div id="auditList"></div></div></section>
+
+    </main>
+  </div>
+</div>
+<div class="toast-root" id="toastRoot"></div>
 
 <script>
-const SUPABASE_URL = "https://ljtoubsbwnvbyajjeiqg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_V_06-XBFWZ8lK-ZUNjUwmw_eLWHCplr";
+"use strict";
 
-const supabaseClient = window.supabase.createClient(
+/* SUPABASE CONNECTION */
+const SUPABASE_URL =
+  "https://ljtoubsbwnvbyajjeiqg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_V_06-XBFWZ8lK-ZUNjUwmw_eLWHCplr";
+
+const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
+/* APPLICATION STATE */
 let currentUser = null;
 let currentProfile = null;
 let currentRoles = [];
 let isSuperAdmin = false;
 
-const byId = (id) => document.getElementById(id);
+/* NOTIFICATIONS */
+function toast(message, type = "success") {
+  const root = document.getElementById("toastRoot");
+  const item = document.createElement("div");
 
-function showMessage(message, type = "info") {
-  let box = byId("globalMessage");
+  item.className = "toast " + type;
+  item.textContent = message;
+  root.appendChild(item);
 
-  if (!box) {
-    box = document.createElement("div");
-    box.id = "globalMessage";
-    box.className = "notice";
-    document.body.prepend(box);
-  }
-
-  box.textContent = message;
-  box.dataset.type = type;
-  box.classList.remove("hidden");
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(() => item.remove(), 4000);
 }
 
-function hideMessage() {
-  const box = byId("globalMessage");
-  if (box) box.classList.add("hidden");
+/* PUBLIC AND AUTH SCREENS */
+function showPublicHome() {
+  document.getElementById("publicHeader").classList.remove("hidden");
+  document.getElementById("publicView").classList.remove("hidden");
+  document.getElementById("authView").classList.add("hidden");
+  document.getElementById("appView").classList.add("hidden");
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
+function showAuth(tab = "login") {
+  document.getElementById("publicHeader").classList.add("hidden");
+  document.getElementById("publicView").classList.add("hidden");
+  document.getElementById("authView").classList.remove("hidden");
+  document.getElementById("appView").classList.add("hidden");
+  switchAuthTab(tab);
 }
 
-function showSection(sectionId) {
-  document.querySelectorAll(
-    "#loginSection, #signupSection, #roleApplicationSection, #dashboardSection"
-  ).forEach(section => section.classList.add("hidden"));
+function switchAuthTab(tab) {
+  const login = tab === "login";
 
-  const section = byId(sectionId);
-  if (section) section.classList.remove("hidden");
+  document.getElementById("loginForm").classList.toggle("hidden", !login);
+  document.getElementById("registerForm").classList.toggle("hidden", login);
+
+  document.getElementById("loginTab").classList.toggle("btn-outline", !login);
+  document.getElementById("registerTab").classList.toggle("btn-outline", login);
+
+  document.getElementById("authMessage").textContent = "";
 }
 
-function showDashboardPage(pageId) {
-  document.querySelectorAll(".dashboard-page").forEach(page => {
-    page.classList.add("hidden");
-  });
+/* PASSWORD RESET */
+async function resetPassword() {
+  const email = document.getElementById("loginEmail").value.trim();
 
-  const page = byId(pageId);
-  if (page) page.classList.remove("hidden");
-}
-
-async function getCurrentSession() {
-  const { data, error } = await supabaseClient.auth.getSession();
-
-  if (error) {
-    console.error("Session error:", error.message);
-    return null;
-  }
-
-  return data.session;
-}
-
-async function loadUserInformation() {
-  if (!currentUser) return;
-
-  const { data: profile, error: profileError } =
-    await supabaseClient
-      .from("member_profiles")
-      .select("*")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
-
-  if (profileError) {
-    console.error("Profile loading error:", profileError.message);
-  }
-
-  currentProfile = profile || null;
-
-  const { data: roles, error: rolesError } =
-    await supabaseClient
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", currentUser.id);
-
-  if (rolesError) {
-    console.error("Role loading error:", rolesError.message);
-    currentRoles = [];
-  } else {
-    currentRoles = roles || [];
-  }
-
-  const { data: superAdmin, error: superAdminError } =
-    await supabaseClient
-      .from("club_super_admins")
-      .select("user_id")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
-
-  if (superAdminError) {
-    console.error("Super Admin check:", superAdminError.message);
-  }
-
-  isSuperAdmin = !!superAdmin;
-
-  const displayName =
-    currentProfile?.full_name ||
-    currentUser.email ||
-    "APEX Member";
-
-  if (byId("welcomeMessage")) {
-    byId("welcomeMessage").textContent =
-      `Welcome, ${displayName}`;
-  }
-
-  if (byId("myRoleCount")) {
-    byId("myRoleCount").textContent = currentRoles.length;
-  }
-
-  renderMyRoles();
-}
-
-function renderMyRoles() {
-  const container = byId("myRolesList");
-  if (!container) return;
-
-  if (isSuperAdmin) {
-    container.innerHTML = `
-      <div class="role-item">
-        <strong>Super Administrator</strong>
-        <span>Primary club administrator</span>
-      </div>
-    `;
-  } else if (!currentRoles.length) {
-    container.innerHTML = `
-      <p>You do not currently have an approved club role.</p>
-    `;
-  } else {
-    container.innerHTML = currentRoles.map(item => `
-      <div class="role-item">
-        <strong>${escapeHTML(item.role)}</strong>
-        <span>Approved role</span>
-      </div>
-    `).join("");
-  }
-}
-
-async function loadPlayers() {
-  const tableBody = byId("playersTableBody");
-  if (!tableBody) return;
-
-  const { data, error } = await supabaseClient
-    .from("players")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Players loading error:", error.message);
-    tableBody.innerHTML = `
-      <tr><td colspan="3">Unable to load players.</td></tr>
-    `;
+  if (!email) {
+    toast("Enter your email address first.", "error");
     return;
   }
 
-  const players = data || [];
-
-  if (byId("playerCount")) {
-    byId("playerCount").textContent = players.length;
-  }
-
-  if (!players.length) {
-    tableBody.innerHTML = `
-      <tr><td colspan="3">No registered players found.</td></tr>
-    `;
-    return;
-  }
-
-  tableBody.innerHTML = players.map(player => `
-    <tr>
-      <td>${escapeHTML(
-        player.full_name || player.name || "Unnamed player"
-      )}</td>
-      <td>${escapeHTML(player.position || "Not specified")}</td>
-      <td>${escapeHTML(player.status || "Registered")}</td>
-    </tr>
-  `).join("");
-}
-
-async function loadPendingApplications() {
-  const container = byId("applicationsList");
-  if (!container) return;
-
-  if (!isSuperAdmin) {
-    container.innerHTML = `
-      <p>You are not authorized to review applications.</p>
-    `;
-    return;
-  }
-
-  const { data, error } = await supabaseClient
-    .from("role_applications")
-    .select("*")
-    .eq("status", "pending")
-    .order("created_at", { ascending: true });
-
-  if (error) {
-    console.error("Applications loading error:", error.message);
-    container.innerHTML = `
-      <p>Unable to load applications. Check your database permissions.</p>
-    `;
-    return;
-  }
-
-  const applications = data || [];
-
-  if (byId("applicationCount")) {
-    byId("applicationCount").textContent = applications.length;
-  }
-
-  if (!applications.length) {
-    container.innerHTML = `<p>There are no pending applications.</p>`;
-    return;
-  }
-
-  container.innerHTML = applications.map(application => {
-    const details = application.application_data || {};
-
-    return `
-      <div class="application-card">
-        <h4>${escapeHTML(application.requested_role)}</h4>
-        <p><strong>Applicant ID:</strong>
-          ${escapeHTML(application.user_id)}</p>
-        <p><strong>Submitted:</strong>
-          ${escapeHTML(application.created_at || "Not available")}</p>
-        <pre>${escapeHTML(JSON.stringify(details, null, 2))}</pre>
-
-        <div class="application-actions">
-          <button
-            type="button"
-            class="btn btn-success"
-            data-review-id="${escapeHTML(application.id)}"
-            data-review-status="approved">
-            Approve
-          </button>
-
-          <button
-            type="button"
-            class="btn btn-danger"
-            data-review-id="${escapeHTML(application.id)}"
-            data-review-status="rejected">
-            Reject
-          </button>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-  async function handleApplicationReview(applicationId, decision) {
-  if (!isSuperAdmin) {
-    showMessage("You are not authorized to review applications.", "error");
-    return;
-  }
-
-  const confirmation = confirm(
-    `Are you sure you want to ${decision} this application?`
-  );
-
-  if (!confirmation) return;
-
-  const { error } = await supabaseClient.rpc(
-    "review_role_application",
-    {
-      p_application_id: applicationId,
-      p_decision: decision
-    }
-  );
-
-  if (error) {
-    console.error("Application review error:", error.message);
-    showMessage(
-      "Application review failed: " + error.message,
-      "error"
-    );
-    return;
-  }
-
-  showMessage(`Application ${decision} successfully.`, "success");
-
-  await loadPendingApplications();
-  await loadUserInformation();
-}
-
-async function handleLogin(event) {
-  event.preventDefault();
-
-  const email = byId("loginEmail").value.trim();
-  const password = byId("loginPassword").value;
-
-  if (!email || !password) {
-    showMessage("Enter your email and password.", "error");
-    return;
-  }
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
   });
 
   if (error) {
-    showMessage(error.message, "error");
+    toast(error.message, "error");
     return;
   }
 
-  currentUser = data.user;
-  await enterDashboard();
+  toast("Password reset instructions have been sent if the account exists.");
 }
 
-async function handleSignup(event) {
-  event.preventDefault();
-
-  const form = event.currentTarget;
-  const formData = new FormData(form);
-
-  const email = String(formData.get("email") || "").trim();
-  const password = String(formData.get("password") || "");
-
-  if (!email || password.length < 6) {
-    showMessage(
-      "Enter a valid email and a password of at least six characters.",
-      "error"
-    );
-    return;
-  }
-
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
+/* LOGOUT */
+async function logoutUser() {
+  const { error } = await db.auth.signOut();
 
   if (error) {
-    showMessage(error.message, "error");
-    return;
-  }
-
-  if (data.session) {
-    currentUser = data.user;
-    showSection("roleApplicationSection");
-    showMessage(
-      "Account created. Complete your role application.",
-      "success"
-    );
-  } else {
-    showMessage(
-      "Account created. Check your email to confirm your account, then log in.",
-      "success"
-    );
-    showSection("loginSection");
-  }
-}
-
-async function enterDashboard() {
-  if (!currentUser) {
-    const session = await getCurrentSession();
-    currentUser = session?.user || null;
-  }
-
-  if (!currentUser) {
-    showSection("loginSection");
-    return;
-  }
-
-  await loadUserInformation();
-
-  showSection("dashboardSection");
-  showDashboardPage("overviewPage");
-
-  await loadPlayers();
-  await loadPendingApplications();
-}
-
-async function handleLogout() {
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    showMessage("Unable to log out: " + error.message, "error");
+    toast(error.message, "error");
     return;
   }
 
@@ -713,209 +601,953 @@ async function handleLogout() {
   currentRoles = [];
   isSuperAdmin = false;
 
-  showSection("loginSection");
-  showMessage("You have logged out successfully.", "success");
+  showPublicHome();
+  toast("You have signed out.");
 }
 
-async function handleRoleApplication(event) {
-  event.preventDefault();
+/* MOBILE SIDEBAR */
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
 
-  if (!currentUser) {
-    showMessage("Log in before submitting an application.", "error");
+/* NAVIGATION */
+function navigateTo(page) {
+  if (!currentUser) return;
+
+  const selected = document.getElementById("page-" + page);
+
+  if (!selected) {
+    toast("Page not found.", "error");
     return;
   }
 
-  const form = event.currentTarget;
-  const formData = new FormData(form);
+  document.querySelectorAll(".module").forEach(item => {
+    item.classList.remove("active");
+  });
 
-  const requestedRole = String(
-    formData.get("requested_role") || ""
-  ).trim().toLowerCase();
+  selected.classList.add("active");
 
-  const allowedRoles = ["admin", "executive", "coach", "player"];
+  document.querySelectorAll("[data-page]").forEach(item => {
+    item.classList.toggle("active", item.dataset.page === page);
+  });
 
-  if (!allowedRoles.includes(requestedRole)) {
-    showMessage("Select a valid role.", "error");
-    return;
+  const titles = {
+    dashboard: "Dashboard",
+    myprofile: "My Profile",
+    applications: "My Applications",
+    membership: "Membership Card",
+    players: "Players",
+    coaches: "Coaches",
+    executives: "Executives",
+    administrators: "Administrators",
+    teams: "Teams",
+    matches: "Matches",
+    training: "Training",
+    attendance: "Attendance",
+    statistics: "Statistics",
+    scouting: "Scouting",
+    announcements: "Announcements",
+    messages: "Messages",
+    payments: "Payments",
+    roleapplications: "Role Applications",
+    permissions: "Permissions",
+    audit: "Audit Log"
+  };
+
+  document.getElementById("pageTitle").textContent =
+    titles[page] || "AVC";
+
+  document.getElementById("sidebar").classList.remove("open");
+
+  if (typeof loadPageData === "function") {
+    loadPageData(page);
   }
+}
 
-  const profile = {};
+/* LOGIN */
+document.getElementById("loginForm").addEventListener(
+  "submit", async event => {
+    event.preventDefault();
 
-  for (const [key, value] of formData.entries()) {
-    if (key !== "photo" && key !== "requested_role") {
-      profile[key] = String(value).trim();
-    }
-  }
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
 
-  if (!profile.full_name || !profile.phone) {
-    showMessage("Full name and phone number are required.", "error");
-    return;
-  }
+    const button = event.submitter;
+    if (button) button.disabled = true;
 
-  let photoPath = currentProfile?.photo_storage_path || null;
+    const { data, error } = await db.auth.signInWithPassword({
+      email, password
+    });
 
-  const photo = formData.get("photo");
+    if (button) button.disabled = false;
 
-  if (photo instanceof File && photo.size > 0) {
-    const extension = photo.name.split(".").pop().toLowerCase();
-
-    if (!["jpg", "jpeg", "png", "webp"].includes(extension)) {
-      showMessage("Use a JPG, PNG, or WebP passport photograph.", "error");
+    if (error) {
+      toast(error.message, "error");
       return;
     }
 
-    if (photo.size > 5 * 1024 * 1024) {
-      showMessage("Your passport photograph must be 5 MB or smaller.", "error");
+    await initializeAccount(data.user);
+  }
+);
+
+/* REGISTRATION */
+document.getElementById("registerForm").addEventListener(
+  "submit", async event => {
+    event.preventDefault();
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const confirm = document.getElementById("registerConfirmPassword").value;
+
+    if (password !== confirm) {
+      toast("Passwords do not match.", "error");
       return;
     }
 
-    const filePath =
-      `${currentUser.id}/${Date.now()}.${extension}`;
+    if (password.length < 8) {
+      toast("Password must contain at least 8 characters.", "error");
+      return;
+    }
 
-    const { error: uploadError } = await supabaseClient
-      .storage
-      .from("member-photos")
-      .upload(filePath, photo, {
-        upsert: false,
-        contentType: photo.type
-      });
+    const button = event.submitter;
+    if (button) button.disabled = true;
 
-    if (uploadError) {
-      showMessage(
-        "Photo upload failed: " + uploadError.message,
-        "error"
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: name },
+        emailRedirectTo: window.location.origin
+      }
+    });
+
+    if (button) button.disabled = false;
+
+    if (error) {
+      toast(error.message, "error");
+      return;
+    }
+
+    if (data.session && data.user) {
+      await initializeAccount(data.user);
+    } else {
+      document.getElementById("authMessage").textContent =
+        "Account created. Check your email to confirm your account before logging in.";
+    }
+  }
+);
+<script>
+/* ACCOUNT INITIALIZATION */
+
+async function initializeAccount(user) {
+  currentUser = user;
+
+  const { data: profile, error: profileError } = await supabase
+    .from("member_profiles")
+    .select("*")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    toast("Could not load your profile.", "error");
+    return;
+  }
+
+  currentProfile = profile || {};
+
+  const { data: roles } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", user.id);
+
+  currentRoles = (roles || []).map(item => item.role);
+
+  const { data: superAdmin } = await supabase
+    .from("club_super_admins")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  isSuperAdmin = !!superAdmin;
+
+  document.getElementById("publicView").classList.add("hidden");
+  document.getElementById("authView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+
+  const name = currentProfile.full_name ||
+    user.user_metadata?.full_name ||
+    user.email;
+
+  document.getElementById("topUserName").textContent = name;
+  document.getElementById("welcomeName").textContent = name;
+  document.getElementById("topUserRole").textContent =
+    isSuperAdmin ? "Super Administrator" :
+    currentRoles.length ? currentRoles.join(", ") : "Member";
+
+  const fields = {
+    profileFullName: "full_name",
+    profileAka: "aka",
+    profileDob: "date_of_birth",
+    profileGender: "gender",
+    profilePhone: "phone",
+    profileEmail: "email",
+    profileAddress: "address",
+    profileState: "state",
+    profileLga: "lga",
+    profileEmergency: "emergency_contact"
+  };
+
+  Object.entries(fields).forEach(([id, key]) => {
+    const element = document.getElementById(id);
+    if (element) element.value = currentProfile[key] || "";
+  });
+
+  document.querySelectorAll(".admin-only").forEach(element => {
+    element.classList.toggle("hidden", !isSuperAdmin);
+  });
+
+  if (typeof updateNavigationAccess === "function") {
+    updateNavigationAccess();
+  }
+
+  if (typeof loadMyApplications === "function") {
+    await loadMyApplications();
+  }
+
+  if (typeof loadDashboard === "function") {
+    await loadDashboard();
+  }
+
+  navigateTo("dashboard");
+}
+
+
+/* ROLE APPLICATION FIELDS */
+
+document.getElementById("requestedRole")
+  .addEventListener("change", function () {
+    const role = this.value;
+    const container = document.getElementById("roleSpecificFields");
+
+    let html = "";
+
+    if (role === "player") {
+      html = `
+        <label>Playing Position</label>
+        <select id="appPosition" required>
+          <option value="">Select position</option>
+          <option>Setter</option>
+          <option>Outside Hitter</option>
+          <option>Opposite Hitter</option>
+          <option>Middle Blocker</option>
+          <option>Libero</option>
+          <option>All-round</option>
+        </select>`;
+    }
+
+    if (role === "coach") {
+      html = `
+        <label>Coaching Specialties</label>
+        <input id="appSpecialties" placeholder="Attacking, Setting, Blocking..." required>
+
+        <label>Years of Experience</label>
+        <input id="appExperience" type="number" min="0" required>
+
+        <label>Previous Teams</label>
+        <textarea id="appPreviousTeams"></textarea>
+
+        <label>Qualifications</label>
+        <textarea id="appQualifications"></textarea>
+
+        <label>Availability</label>
+        <input id="appAvailability" placeholder="Days and times">
+
+        <label>Coaching Bio</label>
+        <textarea id="appBio" required></textarea>`;
+    }
+
+    if (role === "executive") {
+      html = `
+        <label>Executive Position</label>
+        <select id="appExecutivePosition" required>
+          <option value="">Select position</option>
+          <option>President</option>
+          <option>Vice President</option>
+          <option>General Secretary</option>
+          <option>Assistant Secretary</option>
+          <option>Financial Secretary</option>
+          <option>Treasurer</option>
+          <option>Director of Sports</option>
+          <option>Director of Socials</option>
+          <option>PRO</option>
+          <option>Other</option>
+        </select>
+
+        <label>Other Position (if applicable)</label>
+        <input id="appOtherPosition">
+
+        <label>Appointment Date</label>
+        <input id="appAppointmentDate" type="date">
+
+        <label>Term Start</label>
+        <input id="appTermStart" type="date">
+
+        <label>Term End</label>
+        <input id="appTermEnd" type="date">`;
+    }
+
+    if (role === "admin") {
+      html = `
+        <label>Reason for Administrator Application</label>
+        <textarea id="appJustification" required></textarea>`;
+    }
+
+    container.innerHTML = html;
+  });
+
+
+/* SAVE MEMBER PROFILE */
+
+document.getElementById("profileForm")
+  .addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (!currentUser) {
+      toast("Please log in first.", "error");
+      return;
+    }
+
+    const values = {
+      user_id: currentUser.id,
+      full_name: document.getElementById("profileFullName").value.trim(),
+      aka: document.getElementById("profileAka").value.trim(),
+      date_of_birth: document.getElementById("profileDob").value || null,
+      gender: document.getElementById("profileGender").value,
+      phone: document.getElementById("profilePhone").value.trim(),
+      email: document.getElementById("profileEmail").value.trim(),
+      address: document.getElementById("profileAddress").value.trim(),
+      state: document.getElementById("profileState").value.trim(),
+      lga: document.getElementById("profileLga").value.trim(),
+      emergency_contact: document.getElementById("profileEmergency").value.trim()
+    };
+
+    const { error } = await supabase
+      .from("member_profiles")
+      .upsert(values, { onConflict: "user_id" });
+
+    if (error) {
+      toast(error.message, "error");
+      return;
+    }
+
+    currentProfile = { ...currentProfile, ...values };
+    toast("Profile saved successfully.", "success");
+  });
+
+
+/* SUBMIT ROLE APPLICATION */
+
+document.getElementById("roleApplicationForm")
+  .addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (!currentUser) {
+      toast("Please log in first.", "error");
+      return;
+    }
+
+    const button = document.getElementById("submitApplicationButton");
+    const role = document.getElementById("requestedRole").value;
+    const photo = document.getElementById("applicationPhoto").files[0];
+
+    if (!role) {
+      toast("Select the role you are applying for.", "error");
+      return;
+    }
+
+    if (!photo) {
+      toast("Upload your passport photograph.", "error");
+      return;
+    }
+
+    const profile = {
+      full_name: document.getElementById("profileFullName").value.trim(),
+      aka: document.getElementById("profileAka").value.trim(),
+      date_of_birth: document.getElementById("profileDob").value,
+      gender: document.getElementById("profileGender").value,
+      phone: document.getElementById("profilePhone").value.trim(),
+      email: document.getElementById("profileEmail").value.trim(),
+      address: document.getElementById("profileAddress").value.trim(),
+      state: document.getElementById("profileState").value.trim(),
+      lga: document.getElementById("profileLga").value.trim(),
+      emergency_contact: document.getElementById("profileEmergency").value.trim()
+    };
+
+    if (
+      !profile.full_name ||
+      !profile.date_of_birth ||
+      !profile.gender ||
+      !profile.phone ||
+      !profile.address ||
+      !profile.emergency_contact
+    ) {
+      toast("Complete your personal profile before applying.", "error");
+      return;
+    }
+
+    const applicationData = { ...profile };
+
+    if (role === "player") {
+      const position = document.getElementById("appPosition")?.value;
+
+      if (!position) {
+        toast("Select your playing position.", "error");
+        return;
+      }
+
+      applicationData.position = position;
+    }
+
+    if (role === "coach") {
+      applicationData.coaching_specialisations =
+        document.getElementById("appSpecialties").value
+          .split(",").map(item => item.trim()).filter(Boolean);
+
+      applicationData.experience_years =
+        Number(document.getElementById("appExperience").value);
+
+      applicationData.previous_teams =
+        document.getElementById("appPreviousTeams").value.trim();
+
+      applicationData.qualifications =
+        document.getElementById("appQualifications").value.trim();
+
+      applicationData.availability =
+        document.getElementById("appAvailability").value.trim();
+
+      applicationData.coaching_bio =
+        document.getElementById("appBio").value.trim();
+
+      if (
+        !applicationData.coaching_specialisations.length ||
+        !applicationData.coaching_bio
+      ) {
+        toast("Complete your coaching information.", "error");
+        return;
+      }
+    }
+
+    if (role === "executive") {
+      applicationData.position =
+        document.getElementById("appExecutivePosition").value;
+
+      applicationData.other_position =
+        document.getElementById("appOtherPosition").value.trim();
+
+      applicationData.appointment_date =
+        document.getElementById("appAppointmentDate").value || null;
+
+      applicationData.term_start =
+        document.getElementById("appTermStart").value || null;
+
+      applicationData.term_end =
+        document.getElementById("appTermEnd").value || null;
+
+      if (!applicationData.position) {
+        toast("Select your executive position.", "error");
+        return;
+      }
+    }
+
+    if (role === "admin") {
+      applicationData.justification =
+        document.getElementById("appJustification").value.trim();
+
+      if (!applicationData.justification) {
+        toast("Provide your reason for applying.", "error");
+        return;
+      }
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+      const extension = photo.name.split(".").pop();
+      const photoPath =
+        `${currentUser.id}/${Date.now()}.${extension}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("member-photos")
+        .upload(photoPath, photo, { upsert: false });
+
+      if (uploadError) throw uploadError;
+
+      const { error: applicationError } = await supabase.rpc(
+        "submit_role_application",
+        {
+          p_requested_role: role,
+          p_profile: applicationData,
+          p_photo_storage_path: photoPath
+        }
       );
-      return;
+
+      if (applicationError) throw applicationError;
+
+      toast("Application submitted for approval.", "success");
+
+      this.reset();
+      document.getElementById("roleSpecificFields").innerHTML = "";
+
+      if (typeof loadMyApplications === "function") {
+        await loadMyApplications();
+      }
+
+      if (typeof loadDashboard === "function") {
+        await loadDashboard();
+      }
+
+    } catch (error) {
+      toast(error.message || "Application submission failed.", "error");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Submit Application";
     }
+  });
 
-    photoPath = filePath;
-  }
+</script>
+<script>
+/* SAFE DISPLAY */
 
-  if (!photoPath) {
-    showMessage(
-      "A passport photograph is required before approval.",
-      "error"
-    );
-    return;
-  }
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 
-  const { error } = await supabaseClient.rpc(
-    "submit_role_application",
-    {
-      p_requested_role: requestedRole,
-      p_profile: profile,
-      p_photo_storage_path: photoPath
-    }
-  );
+
+/* MY APPLICATIONS */
+
+async function loadMyApplications() {
+  const container = document.getElementById("myApplicationsList");
+  if (!container || !currentUser) return;
+
+  container.innerHTML = "Loading applications...";
+
+  const { data, error } = await supabase
+    .from("role_applications")
+    .select("*")
+    .eq("user_id", currentUser.id);
 
   if (error) {
-    console.error("Application submission error:", error.message);
-    showMessage(
-      "Application submission failed: " + error.message,
-      "error"
-    );
+    container.textContent = "Could not load applications.";
     return;
   }
 
-  showMessage(
-    "Your application has been submitted for approval.",
-    "success"
-  );
-
-  form.reset();
-
-  await loadUserInformation();
-  showSection("dashboardSection");
-  showDashboardPage("overviewPage");
-}
-
-function connectForm(formId, handler) {
-  const form = byId(formId);
-
-  if (form) {
-    form.addEventListener("submit", handler);
-  }
-}
-
-connectForm("loginForm", handleLogin);
-connectForm("signupForm", handleSignup);
-connectForm("roleApplicationForm", handleRoleApplication);
-
-if (byId("logoutBtn")) {
-  byId("logoutBtn").addEventListener("click", handleLogout);
-}
-
-document.addEventListener("click", async event => {
-  const navigationButton = event.target.closest("[data-page]");
-
-  if (navigationButton) {
-    showDashboardPage(navigationButton.dataset.page);
+  if (!data || !data.length) {
+    container.textContent = "You have not submitted any applications.";
     return;
   }
 
-  const reviewButton = event.target.closest("[data-review-id]");
+  container.innerHTML = data.map(app => `
+    <div class="card">
+      <h3>${escapeHTML(app.requested_role || "Application")}</h3>
+      <p>Status: ${escapeHTML(app.status || "Unknown")}</p>
+      <p>Submitted: ${escapeHTML(app.created_at || "Date unavailable")}</p>
+    </div>
+  `).join("");
+}
 
-  if (reviewButton) {
-    await handleApplicationReview(
-      reviewButton.dataset.reviewId,
-      reviewButton.dataset.reviewStatus
-    );
+
+/* DASHBOARD */
+
+async function loadDashboard() {
+  if (!currentUser) return;
+
+  const rolesElement = document.getElementById("statRoles");
+  const applicationsElement = document.getElementById("statApplications");
+  const membershipElement = document.getElementById("statMembership");
+  const announcementsElement = document.getElementById("dashboardAnnouncements");
+
+  if (rolesElement) {
+    rolesElement.textContent = currentRoles.length;
   }
-});
 
-if (byId("showSignupBtn")) {
-  byId("showSignupBtn").addEventListener("click", () => {
-    hideMessage();
-    showSection("signupSection");
+  if (applicationsElement) {
+    const { count, error } = await supabase
+      .from("role_applications")
+      .select("*", { count: "exact", head: true })
+      .eq("user_id", currentUser.id);
+
+    applicationsElement.textContent = error ? "—" : count;
+  }
+
+  if (membershipElement) {
+    membershipElement.textContent =
+      currentProfile?.profile_status || "Not approved";
+  }
+
+  if (announcementsElement) {
+    const { data, error } = await supabase
+      .from("announcements")
+      .select("*")
+      .limit(5);
+
+    if (error) {
+      announcementsElement.textContent =
+        "Announcements are currently unavailable.";
+    } else if (!data || !data.length) {
+      announcementsElement.textContent = "No announcements yet.";
+    } else {
+      announcementsElement.innerHTML = data.map(item => `
+        <div class="card">
+          <h3>${escapeHTML(item.title || "Announcement")}</h3>
+          <p>${escapeHTML(item.content || item.message || "")}</p>
+        </div>
+      `).join("");
+    }
+  }
+}
+
+
+/* NAVIGATION ACCESS */
+
+function updateNavigationAccess() {
+  document.querySelectorAll(".admin-only").forEach(element => {
+    element.classList.toggle("hidden", !isSuperAdmin);
+  });
+
+  const adminPages = [
+    "administrators",
+    "roleapplications",
+    "permissions",
+    "audit"
+  ];
+
+  adminPages.forEach(page => {
+    const button = document.querySelector(
+      `[data-page="${page}"]`
+    );
+
+    if (button) {
+      button.classList.toggle("hidden", !isSuperAdmin);
+    }
   });
 }
 
-if (byId("showLoginBtn")) {
-  byId("showLoginBtn").addEventListener("click", () => {
-    hideMessage();
-    showSection("loginSection");
-  });
+
+/* GENERAL MODULE DATA */
+
+const moduleTables = {
+  players: "players",
+  coaches: "coach_profiles",
+  executives: "executive_appointments",
+  teams: "teams",
+  matches: "matches",
+  training: "training_sessions",
+  attendance: "attendance",
+  statistics: "player_statistics",
+  scouting: "scouting_reports",
+  announcements: "announcements",
+  messages: "messages",
+  payments: "payments",
+  permissions: "admin_permissions",
+  audit: "club_audit_log"
+};
+
+const moduleContainers = {
+  players: "playersList",
+  coaches: "coachesList",
+  executives: "executivesList",
+  teams: "teamsList",
+  matches: "matchesList",
+  training: "trainingList",
+  attendance: "attendanceList",
+  statistics: "statisticsList",
+  scouting: "scoutingList",
+  announcements: "announcementsList",
+  messages: "messagesList",
+  payments: "paymentsList",
+  permissions: "permissionsList",
+  audit: "auditList"
+};
+
+async function loadPageData(page) {
+  if (page === "dashboard") {
+    await loadDashboard();
+    return;
+  }
+
+  if (page === "applications") {
+    await loadMyApplications();
+    return;
+  }
+
+  if (page === "roleapplications") {
+    if (typeof loadRoleApplications === "function") {
+      await loadRoleApplications();
+    }
+    return;
+  }
+
+  const table = moduleTables[page];
+  const containerId = moduleContainers[page];
+
+  if (!table || !containerId) return;
+
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.innerHTML = "Loading...";
+
+  const { data, error } = await supabase
+    .from(table)
+    .select("*")
+    .limit(100);
+
+  if (error) {
+    container.textContent = "Unable to load this section.";
+    return;
+  }
+
+  if (!data || !data.length) {
+    container.textContent = "No records available.";
+    return;
+  }
+
+  container.innerHTML = data.map(record => {
+    const entries = Object.entries(record).filter(([key, value]) =>
+      value !== null &&
+      value !== "" &&
+      !["id", "user_id"].includes(key)
+    );
+
+    return `
+      <div class="card">
+        ${entries.map(([key, value]) => `
+          <p>
+            <strong>${escapeHTML(key.replace(/_/g, " "))}:</strong>
+            ${escapeHTML(
+              typeof value === "object"
+                ? JSON.stringify(value)
+                : value
+            )}
+          </p>
+        `).join("")}
+      </div>
+    `;
+  }).join("");
 }
 
-if (byId("openRoleApplicationBtn")) {
-  byId("openRoleApplicationBtn").addEventListener("click", () => {
-    if (!currentUser) {
-      showMessage("Log in before applying for a role.", "error");
+</script>
+<script>
+/* ADMIN APPLICATION REVIEW */
+
+async function loadRoleApplications() {
+  const container = document.getElementById("roleApplications");
+
+  if (!container || !isSuperAdmin) return;
+
+  container.innerHTML = "Loading applications...";
+
+  const { data, error } = await supabase
+    .from("role_applications")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (error) {
+    container.textContent = "Could not load applications.";
+    return;
+  }
+
+  if (!data || !data.length) {
+    container.textContent = "There are no applications to review.";
+    return;
+  }
+
+  container.innerHTML = data.map(app => {
+    const pending = app.status === "pending";
+
+    return `
+      <div class="card">
+        <h3>${escapeHTML(app.requested_role || "Application")}</h3>
+        <p>Applicant ID: ${escapeHTML(app.user_id || "Unavailable")}</p>
+        <p>Status: ${escapeHTML(app.status || "Unknown")}</p>
+        <p>Date: ${escapeHTML(app.created_at || "Unavailable")}</p>
+
+        ${pending ? `
+          <button type="button"
+            data-review-id="${escapeHTML(app.id)}"
+            data-decision="approved">
+            Approve
+          </button>
+
+          <button type="button"
+            data-review-id="${escapeHTML(app.id)}"
+            data-decision="rejected">
+            Reject
+          </button>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+
+/* PROCESS APPLICATION DECISIONS */
+
+document.getElementById("roleApplications")
+  .addEventListener("click", async function(event) {
+    const button = event.target.closest("[data-review-id]");
+    if (!button) return;
+
+    if (!isSuperAdmin) {
+      toast("Only the Super Administrator can review applications.", "error");
       return;
     }
 
-    showSection("roleApplicationSection");
+    const applicationId = button.dataset.reviewId;
+    const decision = button.dataset.decision;
+
+    if (!applicationId || !["approved", "rejected"].includes(decision)) {
+      toast("Invalid application decision.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Processing...";
+
+    const { error } = await supabase.rpc(
+      "review_role_application",
+      {
+        p_application_id: applicationId,
+        p_decision: decision
+      }
+    );
+
+    if (error) {
+      toast(error.message, "error");
+      button.disabled = false;
+      button.textContent = decision === "approved" ? "Approve" : "Reject";
+      return;
+    }
+
+    toast(
+      decision === "approved"
+        ? "Application approved."
+        : "Application rejected.",
+      "success"
+    );
+
+    await loadRoleApplications();
   });
+
+
+/* MEMBER MEMBERSHIP CARDS */
+
+async function loadMembershipCards() {
+  const container = document.getElementById("membershipCardArea");
+
+  if (!container || !currentUser) return;
+
+  container.innerHTML = "Loading membership information...";
+
+  const { data, error } = await supabase
+    .from("membership_cards")
+    .select("*")
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    container.textContent =
+      "Membership information is currently unavailable.";
+    return;
+  }
+
+  if (!data || !data.length) {
+    container.textContent =
+      "No membership card has been issued to your account yet.";
+    return;
+  }
+
+  container.innerHTML = data.map(card => `
+    <div class="card">
+      <h3>APEX Volleyball Club</h3>
+      <p>Card status: ${escapeHTML(card.status || "Unavailable")}</p>
+      <p>Card ID: ${escapeHTML(card.id || "Unavailable")}</p>
+      <p>Your membership card will appear here when card details are available.</p>
+    </div>
+  `).join("");
 }
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
+
+/* CONNECT MEMBERSHIP PAGE TO PAGE LOADER */
+
+const originalLoadPageData = loadPageData;
+
+loadPageData = async function(page) {
+  if (page === "membership") {
+    await loadMembershipCards();
+    return;
+  }
+
+  await originalLoadPageData(page);
+};
+
+</script>
+<script>
+/* NAVIGATION BUTTONS */
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", function() {
+    const page = this.dataset.page;
+    if (page) navigateTo(page);
+  });
+});
+
+
+/* RESTORE LOGIN SESSION */
+
+async function restoreAccountSession() {
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error) {
+    console.error("Session restoration error:", error.message);
+    showAuth();
+    return;
+  }
+
+  if (data.session && data.session.user) {
+    await initializeAccount(data.session.user);
+  } else {
+    showPublicHome();
+  }
+}
+
+
+/* AUTHENTICATION STATE */
+
+supabase.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_OUT") {
     currentUser = null;
     currentProfile = null;
     currentRoles = [];
     isSuperAdmin = false;
-    showSection("loginSection");
+    showAuth();
   }
 });
 
-(async function initializeApp() {
-  const session = await getCurrentSession();
 
-  if (session?.user) {
-    currentUser = session.user;
-    await enterDashboard();
-  } else {
-    showSection("loginSection");
-  }
-})();
+/* START WEBSITE */
+
+window.addEventListener("load", restoreAccountSession);
+
 </script>
 
-<footer class="site-footer">
-  <p>APEX VOLLEYBALL CLUB</p>
-  <p>APEX — GREATER HEIGHTS</p>
-  <small>Club Management Platform</small>
-</footer>
-
-</main>
 </body>
 </html>
