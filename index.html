@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX Volleyball Club</title>
+<style>
+:root {
+  --navy: #071a38;
+  --blue: #087cff;
+  --light: #f1f5fb;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--navy);
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 25px 20px;
+}
+.logo {
+  color: #55a5ff;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+header h1 { margin: 8px 0 4px; font-size: 25px; }
+header p { margin: 0; color: #c6d8f2; }
+main { padding: 20px; max-width: 850px; margin: auto; }
+.welcome { margin-bottom: 22px; }
+.welcome h2 { margin-bottom: 5px; }
+.welcome p { color: #64748b; margin-top: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+.card {
+  background: white;
+  padding: 19px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #071a3810;
+}
+.card span { font-size: 25px; }
+.card h3 { margin: 12px 0 5px; }
+.card p { color: #64748b; font-size: 13px; margin: 0; }
+.section {
+  background: white;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 14px;
+}
+button {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 25px;
+  font-size: 12px;
+}
+@media(max-width: 380px) {
+  main { padding: 13px; }
+  .grid { gap: 9px; }
+  .card { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">APEX</div>
+  <h1>VOLLEYBALL CLUB</h1>
+  <p>Stronger Together. Higher Every Day.</p>
+</header>
+
+<main>
+  <div class="welcome">
+    <h2>Welcome to APEX! 🏐</h2>
+    <p>Your club management dashboard.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <span>🏐</span>
+      <h3>Players</h3>
+      <p>Player registration and profiles</p>
+    </div>
+    <div class="card">
+      <span>🎯</span>
+      <h3>Coaches</h3>
+      <p>Coaching staff and teams</p>
+    </div>
+    <div class="card">
+      <span>📅</span>
+      <h3>Training</h3>
+      <p>Training schedules and attendance</p>
+    </div>
+    <div class="card">
+      <span>🏆</span>
+      <h3>Matches</h3>
+      <p>Fixtures and results</p>
+    </div>
+    <div class="card">
+      <span>💳</span>
+      <h3>Payments</h3>
+      <p>Club fees and payment records</p>
+    </div>
+    <div class="card">
+      <span>📢</span>
+      <h3>Announcements</h3>
+      <p>Important club updates</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Our Mission</h3>
+    <p>Building discipline, teamwork and excellence through volleyball.</p>
+    <button onclick="alert('APEX app setup is in progress!')">
+      Explore APEX
+    </button>
+  </div>
+</main>
+
+<footer>
+  © 2026 APEX VOLLEYBALL CLUB
+</footer>
+</body>
+</html>
