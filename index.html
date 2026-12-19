@@ -1,11 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>APEX Volleyball Club</title>
+<meta name="theme-color" content="#071a38">
+
+<title>APEX Volleyball Club | Administration</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -17,30 +23,35 @@ body {
 header {
   background: #071a38;
   color: white;
-  padding: 30px 20px;
+  padding: 25px 15px;
   text-align: center;
 }
 
 .logo {
   color: #1685ff;
   font-weight: bold;
-  letter-spacing: 6px;
-  font-size: 24px;
+  letter-spacing: 7px;
+  font-size: 27px;
 }
 
-header h1 { margin: 10px 0; }
-header p { color: #b9d5ff; }
+header h1 {
+  margin: 8px 0;
+}
+
+header p {
+  color: #b9d5ff;
+}
 
 main {
-  max-width: 520px;
-  margin: 35px auto;
+  max-width: 950px;
+  margin: 25px auto;
   padding: 15px;
 }
 
 .card {
   background: white;
-  padding: 25px;
-  border-radius: 16px;
+  padding: 22px;
+  border-radius: 15px;
   box-shadow: 0 4px 20px #071a3812;
 }
 
@@ -54,32 +65,95 @@ input {
 }
 
 button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
+  padding: 13px;
   border: 0;
   border-radius: 8px;
   background: #087cff;
   color: white;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
 }
 
-.secondary { background: #071a38; }
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#loginForm button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.secondary {
+  background: #071a38;
+}
+
+.hidden {
+  display: none !important;
+}
 
 #message {
   margin-top: 15px;
+  overflow-wrap: anywhere;
   line-height: 1.5;
+}
+
+#adminEmail {
+  color: #64748b;
   overflow-wrap: anywhere;
 }
 
-.hidden { display: none; }
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.menu button {
+  min-height: 65px;
+  background: #edf4ff;
+  color: #071a38;
+  border: 1px solid #d7e5fa;
+}
+
+.menu button.active {
+  background: #087cff;
+  color: white;
+}
+
+#managementContent {
+  background: #f1f5fb;
+  border-radius: 12px;
+  padding: 22px;
+  min-height: 180px;
+  margin-top: 20px;
+}
+
+#logoutButton {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.status {
+  color: #087cff;
+}
 
 footer {
   text-align: center;
   padding: 25px;
   color: #718096;
+}
+
+@media (max-width: 550px) {
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
 }
 </style>
 </head>
@@ -93,86 +167,191 @@ footer {
 </header>
 
 <main>
+
+  <!-- ADMINISTRATOR LOGIN -->
+
   <section class="card" id="loginCard">
+
     <h2>Administrator Login</h2>
+
     <p>Sign in to manage APEX Volleyball Club.</p>
 
     <form id="loginForm">
-      <input id="email" type="email"
-        placeholder="Administrator email" required>
 
-      <input id="password" type="password"
-        placeholder="Password" required>
+      <input
+        id="email"
+        type="email"
+        placeholder="Administrator email"
+        autocomplete="username"
+        required
+      >
 
-      <button type="submit">Sign In</button>
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Sign In
+      </button>
+
     </form>
 
     <p id="message" role="status"></p>
+
   </section>
+
+
+  <!-- ADMINISTRATOR DASHBOARD -->
 
   <section class="card hidden" id="dashboard">
 
-  <h2>APEX ADMINISTRATION</h2>
-  <p id="adminEmail"></p>
+    <h2>APEX ADMINISTRATION</h2>
 
-  <hr>
+    <p id="adminEmail"></p>
 
-  <h3>Club Management</h3>
-  <p>Welcome to your APEX management centre.</p>
+    <hr>
 
-  <div id="managementMenu"
-       style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <h3>Club Management Centre</h3>
 
-    <button data-page="overview">Overview</button>
-    <button data-page="players">Players</button>
-    <button data-page="coaches">Coaches</button>
-    <button data-page="attendance">Attendance</button>
-    <button data-page="payments">Payments</button>
-    <button data-page="training">Training</button>
-    <button data-page="matches">Matches</button>
-    <button data-page="announcements">Announcements</button>
-    <button data-page="statistics">Statistics</button>
+    <p>Welcome to APEX Volleyball Club administration.</p>
 
-  </div>
+    <div class="menu" id="managementMenu">
 
-  <div id="managementContent"
-       style="margin-top:25px;padding:15px;
-       background:#f1f5fb;border-radius:12px;">
+      <button type="button" data-page="overview" class="active">
+        Overview
+      </button>
 
-    <h3>Welcome to APEX</h3>
-    <p>Select a management section to get started.</p>
+      <button type="button" data-page="players">
+        Players
+      </button>
 
-  </div>
+      <button type="button" data-page="coaches">
+        Coaches
+      </button>
 
-  <button class="secondary" id="logoutButton">
-    Sign Out
-  </button>
+      <button type="button" data-page="attendance">
+        Attendance
+      </button>
 
-</section>
+      <button type="button" data-page="payments">
+        Payments
+      </button>
+
+      <button type="button" data-page="training">
+        Training Schedule
+      </button>
+
+      <button type="button" data-page="matches">
+        Matches
+      </button>
+
+      <button type="button" data-page="announcements">
+        Announcements
+      </button>
+
+      <button type="button" data-page="statistics">
+        Statistics
+      </button>
+
+    </div>
+
+    <div id="managementContent">
+
+      <h3>Dashboard Overview</h3>
+
+      <p>
+        Welcome to your APEX Volleyball Club management system.
+      </p>
+
+      <p class="status">
+        Administrator authentication successful.
+      </p>
+
+    </div>
+
+    <button class="secondary" id="logoutButton" type="button">
+      Sign Out
+    </button>
+
+  </section>
+
 </main>
 
 <footer>
   © 2026 APEX VOLLEYBALL CLUB
+  <br>
+  Apex — Greater Heights
 </footer>
+
+
+<!-- SUPABASE LIBRARY -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-const SUPABASE_URL = "https://ljtoubsbwnvbyajjeiqg.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_V_06-XBFWZ8lK-ZUNjUwmw_eLWHCplr";
+<script>
+
+// =====================================
+// 1. SUPABASE CONNECTION
+// =====================================
+
+const SUPABASE_URL =
+  "https://ljtoubsbwnvbyajjeiqg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_V_06-XBFWZ8lK-ZUNjUwmw_eLWHCplr";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
+
+// =====================================
+// 2. PAGE ELEMENTS
+// =====================================
+
 const loginForm = document.getElementById("loginForm");
+
 const loginCard = document.getElementById("loginCard");
+
 const dashboard = document.getElementById("dashboard");
+
 const message = document.getElementById("message");
 
+const loginButton = document.getElementById("loginButton");
+
+const managementMenu =
+  document.getElementById("managementMenu");
+
+const managementContent =
+  document.getElementById("managementContent");
+
+const logoutButton =
+  document.getElementById("logoutButton");
+
+
+// =====================================
+// 3. DISPLAY MESSAGES
+// =====================================
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+
+// =====================================
+// 4. ADMINISTRATOR VERIFICATION
+// =====================================
+
 async function checkAdmin(user) {
+
+  showMessage("Verifying administrator account...");
+
   const { data, error } = await client
     .from("user_roles")
     .select("role")
@@ -180,97 +359,301 @@ async function checkAdmin(user) {
     .eq("role", "admin")
     .maybeSingle();
 
-  if (error || !data) {
+  if (error) {
+
     await client.auth.signOut();
-    loginCard.classList.remove("hidden");
+
     dashboard.classList.add("hidden");
-    message.textContent =
-      "Administrator access could not be verified: " +
-      (error ? error.message : "No admin role found.");
-    return;
+
+    loginCard.classList.remove("hidden");
+
+    showMessage(
+      "Administrator verification failed: " +
+      error.message
+    );
+
+    return false;
+  }
+
+  if (!data) {
+
+    await client.auth.signOut();
+
+    dashboard.classList.add("hidden");
+
+    loginCard.classList.remove("hidden");
+
+    showMessage(
+      "Access denied. No administrator role was found."
+    );
+
+    return false;
   }
 
   loginCard.classList.add("hidden");
+
   dashboard.classList.remove("hidden");
 
   document.getElementById("adminEmail").textContent =
     "Signed in as: " + user.email;
 
-  message.textContent = "";
+  showMessage("");
+
+  return true;
 }
 
+
+// =====================================
+// 5. ADMINISTRATOR LOGIN
+// =====================================
+
 loginForm.addEventListener("submit", async function(event) {
+
   event.preventDefault();
-  message.textContent = "Signing in...";
 
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
+  loginButton.disabled = true;
 
-  const { data, error } = await client.auth.signInWithPassword({
-    email,
-    password
-  });
+  loginButton.textContent = "Signing in...";
 
-  if (error) {
-    message.textContent = "Login failed: " + error.message;
-    return;
+  showMessage("Connecting to Supabase...");
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  try {
+
+    const { data, error } = await client.auth
+      .signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) {
+
+      showMessage("Login failed: " + error.message);
+
+      return;
+    }
+
+    await checkAdmin(data.user);
+
+  } catch (error) {
+
+    showMessage(
+      "Connection error: " + error.message
+    );
+
+  } finally {
+
+    loginButton.disabled = false;
+
+    loginButton.textContent = "Sign In";
+
   }
 
-  await checkAdmin(data.user);
 });
 
-document.getElementById("logoutButton")
-.addEventListener("click", async function() {
-  await client.auth.signOut();
-  dashboard.classList.add("hidden");
-  loginCard.classList.remove("hidden");
-  loginForm.reset();
-  message.textContent = "You have signed out.";
-});
 
-async function const menu = document.getElementById("managementMenu");
-const content = document.getElementById("managementContent");
+// =====================================
+// 6. DASHBOARD NAVIGATION
+// =====================================
 
-menu.addEventListener("click", function(event) {
+const pages = {
+
+  overview: {
+    title: "Dashboard Overview",
+    description:
+      "Welcome to APEX Volleyball Club administration."
+  },
+
+  players: {
+    title: "Player Management",
+    description:
+      "Manage player registration, profiles and team assignments."
+  },
+
+  coaches: {
+    title: "Coach Management",
+    description:
+      "Manage club coaches and coaching assignments."
+  },
+
+  attendance: {
+    title: "Attendance Management",
+    description:
+      "Record and monitor player training attendance."
+  },
+
+  payments: {
+    title: "Payment Management",
+    description:
+      "Manage registration fees, dues and payment records."
+  },
+
+  training: {
+    title: "Training Schedule",
+    description:
+      "Manage training dates, times and training venues."
+  },
+
+  matches: {
+    title: "Matches and Results",
+    description:
+      "Manage fixtures, opponents, match results and MVPs."
+  },
+
+  announcements: {
+    title: "Club Announcements",
+    description:
+      "Publish important information for club members."
+  },
+
+  statistics: {
+    title: "Club Statistics",
+    description:
+      "View player performance and club statistics."
+  }
+
+};
+
+
+managementMenu.addEventListener("click", function(event) {
+
   const button = event.target.closest("button[data-page]");
 
   if (!button) return;
-
-  const pages = {
-    overview: ["Dashboard Overview", "Welcome to APEX Volleyball Club."],
-    players: ["Player Management", "Player registration and player records."],
-    coaches: ["Coach Management", "Manage club coaches and assignments."],
-    attendance: ["Attendance", "Record and monitor training attendance."],
-    payments: ["Payments", "Manage registration fees and club dues."],
-    training: ["Training Schedule", "Manage training dates, times and venues."],
-    matches: ["Matches", "Manage fixtures, results and MVPs."],
-    announcements: ["Announcements", "Publish important club information."],
-    statistics: ["Statistics", "View club and player performance."]
-  };
 
   const page = pages[button.dataset.page];
 
   if (!page) return;
 
-  content.innerHTML = 
-    <h3>${page[0]}</h3>
-    <p>${page[1]}</p>
-    <p>Module ready for development.</p>
-  ;
-});{
-  const { data, error } = await client.auth.getSession();
+  managementMenu.querySelectorAll("button").forEach(function(item) {
 
-  if (error) {
-    message.textContent = error.message;
-    return;
+    item.classList.remove("active");
+
+  });
+
+  button.classList.add("active");
+
+  managementContent.replaceChildren();
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = page.title;
+
+  const description = document.createElement("p");
+
+  description.textContent = page.description;
+
+  const status = document.createElement("p");
+
+  status.className = "status";
+
+  status.textContent =
+    "This section is ready for database integration.";
+
+  managementContent.append(
+    heading,
+    description,
+    status
+  );
+
+});
+
+
+// =====================================
+// 7. LOGOUT
+// =====================================
+
+logoutButton.addEventListener("click", async function() {
+
+  logoutButton.disabled = true;
+
+  try {
+
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+
+      showMessage("Sign out failed: " + error.message);
+
+      return;
+    }
+
+    dashboard.classList.add("hidden");
+
+    loginCard.classList.remove("hidden");
+
+    loginForm.reset();
+
+    showMessage("You have signed out successfully.");
+
+  } catch (error) {
+
+    showMessage("Sign out error: " + error.message);
+
+  } finally {
+
+    logoutButton.disabled = false;
+
   }
 
-  if (data.session) {
-    await checkAdmin(data.session.user);
+});
+
+
+// =====================================
+// 8. RESTORE EXISTING LOGIN SESSION
+// =====================================
+
+async function restoreSession() {
+
+  try {
+
+    const { data, error } = await client.auth.getSession();
+
+    if (error) {
+
+      showMessage(error.message);
+
+      return;
+    }
+
+    if (data.session) {
+
+      await checkAdmin(data.session.user);
+
+    }
+
+  } catch (error) {
+
+    showMessage(
+      "Session restoration failed: " + error.message
+    );
+
   }
+
 }
 
-restoreSession();
+
+// =====================================
+// 9. START APPLICATION
+// =====================================
+
+if (!window.supabase) {
+
+  showMessage(
+    "Supabase library could not load. Check your internet connection."
+  );
+
+} else {
+
+  restoreSession();
+
+}
+
 </script>
 
 </body>
