@@ -118,16 +118,30 @@ th,td{text-align:left;padding:11px;border-bottom:1px solid var(--border)}
 
   <div class="panel">
     <h2>Member Login</h2>
-    <form id="loginForm">
-      <label>Email address</label>
-      <input id="loginEmail" type="email" required>
-      <label>Password</label>
-      <input id="loginPassword" type="password" required>
-      <div class="actions">
-        <button class="primary" type="submit">Sign In</button>
-        <button class="secondary" type="button" onclick="showSignup()">Create Account</button>
-      </div>
-    </form>
+async function handleLogin(event) {
+  event.preventDefault();
+
+  const email = byId("loginEmail").value.trim();
+  const password = byId("loginPassword").value;
+
+  if (!email || !password) {
+    showMessage("Enter your email and password.", "error");
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  currentUser = data.user;
+  await enterDashboard();
+}
   </div>
 
   <div id="signupPanel" class="panel hidden">
