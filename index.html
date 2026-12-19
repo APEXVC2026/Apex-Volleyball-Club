@@ -111,13 +111,44 @@ footer {
   </section>
 
   <section class="card hidden" id="dashboard">
-    <h2>Welcome, APEX Administrator!</h2>
-    <p id="adminEmail"></p>
-    <p>Your administrator login is working.</p>
-    <button class="secondary" id="logoutButton">
-      Sign Out
-    </button>
-  </section>
+
+  <h2>APEX ADMINISTRATION</h2>
+  <p id="adminEmail"></p>
+
+  <hr>
+
+  <h3>Club Management</h3>
+  <p>Welcome to your APEX management centre.</p>
+
+  <div id="managementMenu"
+       style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+    <button data-page="overview">Overview</button>
+    <button data-page="players">Players</button>
+    <button data-page="coaches">Coaches</button>
+    <button data-page="attendance">Attendance</button>
+    <button data-page="payments">Payments</button>
+    <button data-page="training">Training</button>
+    <button data-page="matches">Matches</button>
+    <button data-page="announcements">Announcements</button>
+    <button data-page="statistics">Statistics</button>
+
+  </div>
+
+  <div id="managementContent"
+       style="margin-top:25px;padding:15px;
+       background:#f1f5fb;border-radius:12px;">
+
+    <h3>Welcome to APEX</h3>
+    <p>Select a management section to get started.</p>
+
+  </div>
+
+  <button class="secondary" id="logoutButton">
+    Sign Out
+  </button>
+
+</section>
 </main>
 
 <footer>
