@@ -6,37 +6,44 @@
 <title>APEX Volleyball Club</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f1f5fb;
   color: #071a38;
 }
+
 header {
   background: #071a38;
   color: white;
-  padding: 28px 20px;
+  padding: 30px 20px;
   text-align: center;
 }
-header h1 { margin: 8px 0; }
-header p { color: #b9d5ff; }
+
 .logo {
   color: #1685ff;
   font-weight: bold;
-  letter-spacing: 5px;
+  letter-spacing: 6px;
+  font-size: 24px;
 }
+
+header h1 { margin: 10px 0; }
+header p { color: #b9d5ff; }
+
 main {
-  max-width: 500px;
-  margin: 30px auto;
+  max-width: 520px;
+  margin: 35px auto;
   padding: 15px;
 }
+
 .card {
   background: white;
-  padding: 24px;
+  padding: 25px;
   border-radius: 16px;
   box-shadow: 0 4px 20px #071a3812;
-  margin-bottom: 18px;
 }
+
 input {
   width: 100%;
   padding: 14px;
@@ -45,6 +52,7 @@ input {
   border-radius: 8px;
   font-size: 16px;
 }
+
 button {
   width: 100%;
   padding: 14px;
@@ -55,22 +63,27 @@ button {
   color: white;
   font-weight: bold;
   font-size: 16px;
+  cursor: pointer;
 }
-button.secondary { background: #071a38; }
+
+.secondary { background: #071a38; }
+
 #message {
   margin-top: 15px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+
 .hidden { display: none; }
+
 footer {
   text-align: center;
   padding: 25px;
   color: #718096;
-  font-size: 13px;
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -85,20 +98,15 @@ footer {
     <p>Sign in to manage APEX Volleyball Club.</p>
 
     <form id="loginForm">
-      <input
-        id="email"
-        type="email"
-        placeholder="Administrator email"
-        required
-      >
-      <input
-        id="password"
-        type="password"
-        placeholder="Password"
-        required
-      >
+      <input id="email" type="email"
+        placeholder="Administrator email" required>
+
+      <input id="password" type="password"
+        placeholder="Password" required>
+
       <button type="submit">Sign In</button>
     </form>
+
     <p id="message" role="status"></p>
   </section>
 
@@ -117,8 +125,10 @@ footer {
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL = "https://ljtoubsbwnvbyajjeiqg.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_V_06-XBFWZ8lK-ZUNjUwmw_eLWHCplr";
 
 const client = window.supabase.createClient(
@@ -144,14 +154,17 @@ async function checkAdmin(user) {
     loginCard.classList.remove("hidden");
     dashboard.classList.add("hidden");
     message.textContent =
-      "This account does not have confirmed administrator access.";
+      "Administrator access could not be verified: " +
+      (error ? error.message : "No admin role found.");
     return;
   }
 
   loginCard.classList.add("hidden");
   dashboard.classList.remove("hidden");
+
   document.getElementById("adminEmail").textContent =
     "Signed in as: " + user.email;
+
   message.textContent = "";
 }
 
@@ -185,7 +198,12 @@ document.getElementById("logoutButton")
 });
 
 async function restoreSession() {
-  const { data } = await client.auth.getSession();
+  const { data, error } = await client.auth.getSession();
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
 
   if (data.session) {
     await checkAdmin(data.session.user);
