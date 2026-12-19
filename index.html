@@ -9,9 +9,7 @@
 <title>APEX Volleyball Club | Administration</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -34,16 +32,11 @@ header {
   font-size: 27px;
 }
 
-header h1 {
-  margin: 8px 0;
-}
-
-header p {
-  color: #b9d5ff;
-}
+header h1 { margin: 8px 0; }
+header p { color: #b9d5ff; }
 
 main {
-  max-width: 950px;
+  max-width: 1100px;
   margin: 25px auto;
   padding: 15px;
 }
@@ -55,13 +48,14 @@ main {
   box-shadow: 0 4px 20px #071a3812;
 }
 
-input {
+input, select {
   width: 100%;
-  padding: 14px;
-  margin: 9px 0;
+  padding: 13px;
+  margin: 7px 0;
   border: 1px solid #ccd6e5;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 15px;
+  background: white;
 }
 
 button {
@@ -71,7 +65,7 @@ button {
   background: #087cff;
   color: white;
   font-weight: bold;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -80,18 +74,13 @@ button:disabled {
   cursor: wait;
 }
 
-#loginForm button {
-  width: 100%;
-  margin-top: 12px;
-}
+#loginForm button { width: 100%; margin-top: 12px; }
 
-.secondary {
-  background: #071a38;
-}
+.secondary { background: #071a38; }
+.danger { background: #dc3545; }
+.success { background: #16834b; }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 #message {
   margin-top: 15px;
@@ -136,8 +125,85 @@ button:disabled {
   margin-top: 20px;
 }
 
-.status {
+.status { color: #087cff; }
+
+.player-form {
+  background: white;
+  padding: 17px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.form-grid label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #34445b;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.form-actions button { flex: 1; }
+
+.player-tools {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.player-table-wrap {
+  overflow-x: auto;
+  background: white;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5eaf1;
+  font-size: 13px;
+}
+
+th {
+  background: #071a38;
+  color: white;
+}
+
+td button {
+  padding: 8px 10px;
+  margin: 2px;
+  font-size: 12px;
+}
+
+.player-count {
+  font-weight: bold;
   color: #087cff;
+}
+
+.feedback {
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background: #e8f2ff;
+  overflow-wrap: anywhere;
 }
 
 footer {
@@ -146,14 +212,12 @@ footer {
   color: #718096;
 }
 
-@media (max-width: 550px) {
-  .menu {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  header h1 {
-    font-size: 23px;
-  }
+@media (max-width: 650px) {
+  .menu { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+  .player-tools { grid-template-columns: 1fr; }
+  header h1 { font-size: 23px; }
+  #managementContent { padding: 14px; }
 }
 </style>
 </head>
@@ -168,116 +232,67 @@ footer {
 
 <main>
 
-  <!-- ADMINISTRATOR LOGIN -->
+<section class="card" id="loginCard">
 
-  <section class="card" id="loginCard">
+  <h2>Administrator Login</h2>
+  <p>Sign in to manage APEX Volleyball Club.</p>
 
-    <h2>Administrator Login</h2>
+  <form id="loginForm">
 
-    <p>Sign in to manage APEX Volleyball Club.</p>
+    <input id="email" type="email"
+      placeholder="Administrator email"
+      autocomplete="username" required>
 
-    <form id="loginForm">
+    <input id="password" type="password"
+      placeholder="Password"
+      autocomplete="current-password" required>
 
-      <input
-        id="email"
-        type="email"
-        placeholder="Administrator email"
-        autocomplete="username"
-        required
-      >
+    <button type="submit" id="loginButton">Sign In</button>
 
-      <input
-        id="password"
-        type="password"
-        placeholder="Password"
-        autocomplete="current-password"
-        required
-      >
+  </form>
 
-      <button type="submit" id="loginButton">
-        Sign In
-      </button>
+  <p id="message" role="status"></p>
 
-    </form>
-
-    <p id="message" role="status"></p>
-
-  </section>
+</section>
 
 
-  <!-- ADMINISTRATOR DASHBOARD -->
+<section class="card hidden" id="dashboard">
 
-  <section class="card hidden" id="dashboard">
+  <h2>APEX ADMINISTRATION</h2>
+  <p id="adminEmail"></p>
 
-    <h2>APEX ADMINISTRATION</h2>
+  <hr>
 
-    <p id="adminEmail"></p>
+  <h3>Club Management Centre</h3>
+  <p>Welcome to APEX Volleyball Club administration.</p>
 
-    <hr>
+  <div class="menu" id="managementMenu">
 
-    <h3>Club Management Centre</h3>
+    <button type="button" data-page="overview" class="active">Overview</button>
+    <button type="button" data-page="players">Players</button>
+    <button type="button" data-page="coaches">Coaches</button>
+    <button type="button" data-page="attendance">Attendance</button>
+    <button type="button" data-page="payments">Payments</button>
+    <button type="button" data-page="training">Training Schedule</button>
+    <button type="button" data-page="matches">Matches</button>
+    <button type="button" data-page="announcements">Announcements</button>
+    <button type="button" data-page="statistics">Statistics</button>
 
-    <p>Welcome to APEX Volleyball Club administration.</p>
+  </div>
 
-    <div class="menu" id="managementMenu">
+  <div id="managementContent">
 
-      <button type="button" data-page="overview" class="active">
-        Overview
-      </button>
+    <h3>Dashboard Overview</h3>
+    <p>Welcome to your APEX Volleyball Club management system.</p>
+    <p class="status">Administrator authentication successful.</p>
 
-      <button type="button" data-page="players">
-        Players
-      </button>
+  </div>
 
-      <button type="button" data-page="coaches">
-        Coaches
-      </button>
+  <button class="secondary" id="logoutButton" type="button">
+    Sign Out
+  </button>
 
-      <button type="button" data-page="attendance">
-        Attendance
-      </button>
-
-      <button type="button" data-page="payments">
-        Payments
-      </button>
-
-      <button type="button" data-page="training">
-        Training Schedule
-      </button>
-
-      <button type="button" data-page="matches">
-        Matches
-      </button>
-
-      <button type="button" data-page="announcements">
-        Announcements
-      </button>
-
-      <button type="button" data-page="statistics">
-        Statistics
-      </button>
-
-    </div>
-
-    <div id="managementContent">
-
-      <h3>Dashboard Overview</h3>
-
-      <p>
-        Welcome to your APEX Volleyball Club management system.
-      </p>
-
-      <p class="status">
-        Administrator authentication successful.
-      </p>
-
-    </div>
-
-    <button class="secondary" id="logoutButton" type="button">
-      Sign Out
-    </button>
-
-  </section>
+</section>
 
 </main>
 
@@ -288,10 +303,7 @@ footer {
 </footer>
 
 
-<!-- SUPABASE LIBRARY -->
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 
 <script>
 
@@ -316,13 +328,9 @@ const client = window.supabase.createClient(
 // =====================================
 
 const loginForm = document.getElementById("loginForm");
-
 const loginCard = document.getElementById("loginCard");
-
 const dashboard = document.getElementById("dashboard");
-
 const message = document.getElementById("message");
-
 const loginButton = document.getElementById("loginButton");
 
 const managementMenu =
@@ -334,9 +342,13 @@ const managementContent =
 const logoutButton =
   document.getElementById("logoutButton");
 
+let currentAdmin = null;
+let playersCache = [];
+let editingPlayerId = null;
+
 
 // =====================================
-// 3. DISPLAY MESSAGES
+// 3. MESSAGE FUNCTION
 // =====================================
 
 function showMessage(text) {
@@ -364,12 +376,10 @@ async function checkAdmin(user) {
     await client.auth.signOut();
 
     dashboard.classList.add("hidden");
-
     loginCard.classList.remove("hidden");
 
     showMessage(
-      "Administrator verification failed: " +
-      error.message
+      "Administrator verification failed: " + error.message
     );
 
     return false;
@@ -380,18 +390,16 @@ async function checkAdmin(user) {
     await client.auth.signOut();
 
     dashboard.classList.add("hidden");
-
     loginCard.classList.remove("hidden");
 
-    showMessage(
-      "Access denied. No administrator role was found."
-    );
+    showMessage("Access denied. No administrator role was found.");
 
     return false;
   }
 
-  loginCard.classList.add("hidden");
+  currentAdmin = user;
 
+  loginCard.classList.add("hidden");
   dashboard.classList.remove("hidden");
 
   document.getElementById("adminEmail").textContent =
@@ -404,7 +412,7 @@ async function checkAdmin(user) {
 
 
 // =====================================
-// 5. ADMINISTRATOR LOGIN
+// 5. LOGIN
 // =====================================
 
 loginForm.addEventListener("submit", async function(event) {
@@ -412,29 +420,20 @@ loginForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   loginButton.disabled = true;
-
   loginButton.textContent = "Signing in...";
 
   showMessage("Connecting to Supabase...");
 
-  const email =
-    document.getElementById("email").value.trim();
-
-  const password =
-    document.getElementById("password").value;
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
   try {
 
     const { data, error } = await client.auth
-      .signInWithPassword({
-        email: email,
-        password: password
-      });
+      .signInWithPassword({ email, password });
 
     if (error) {
-
       showMessage("Login failed: " + error.message);
-
       return;
     }
 
@@ -442,14 +441,11 @@ loginForm.addEventListener("submit", async function(event) {
 
   } catch (error) {
 
-    showMessage(
-      "Connection error: " + error.message
-    );
+    showMessage("Connection error: " + error.message);
 
   } finally {
 
     loginButton.disabled = false;
-
     loginButton.textContent = "Sign In";
 
   }
@@ -458,114 +454,687 @@ loginForm.addEventListener("submit", async function(event) {
 
 
 // =====================================
-// 6. DASHBOARD NAVIGATION
+// 6. DASHBOARD PAGES
 // =====================================
 
 const pages = {
 
   overview: {
     title: "Dashboard Overview",
-    description:
-      "Welcome to APEX Volleyball Club administration."
+    description: "Welcome to APEX Volleyball Club administration."
   },
 
   players: {
     title: "Player Management",
-    description:
-      "Manage player registration, profiles and team assignments."
+    description: "Register and manage club players."
   },
 
   coaches: {
     title: "Coach Management",
-    description:
-      "Manage club coaches and coaching assignments."
+    description: "Manage club coaches and coaching assignments."
   },
 
   attendance: {
     title: "Attendance Management",
-    description:
-      "Record and monitor player training attendance."
+    description: "Record and monitor player training attendance."
   },
 
   payments: {
     title: "Payment Management",
-    description:
-      "Manage registration fees, dues and payment records."
+    description: "Manage registration fees, dues and payment records."
   },
 
   training: {
     title: "Training Schedule",
-    description:
-      "Manage training dates, times and training venues."
+    description: "Manage training dates, times and venues."
   },
 
   matches: {
     title: "Matches and Results",
-    description:
-      "Manage fixtures, opponents, match results and MVPs."
+    description: "Manage fixtures, opponents, results and MVPs."
   },
 
   announcements: {
     title: "Club Announcements",
-    description:
-      "Publish important information for club members."
+    description: "Publish important information for club members."
   },
 
   statistics: {
     title: "Club Statistics",
-    description:
-      "View player performance and club statistics."
+    description: "View player performance and club statistics."
   }
 
 };
 
 
-managementMenu.addEventListener("click", function(event) {
+// =====================================
+// 7. DASHBOARD NAVIGATION
+// =====================================
+
+managementMenu.addEventListener("click", async function(event) {
 
   const button = event.target.closest("button[data-page]");
 
   if (!button) return;
 
-  const page = pages[button.dataset.page];
+  const pageName = button.dataset.page;
+  const page = pages[pageName];
 
   if (!page) return;
 
   managementMenu.querySelectorAll("button").forEach(function(item) {
-
     item.classList.remove("active");
-
   });
 
   button.classList.add("active");
 
   managementContent.replaceChildren();
 
-  const heading = document.createElement("h3");
+  if (pageName === "players") {
+    await loadPlayersPage();
+    return;
+  }
 
+  const heading = document.createElement("h3");
   heading.textContent = page.title;
 
   const description = document.createElement("p");
-
   description.textContent = page.description;
 
   const status = document.createElement("p");
-
   status.className = "status";
+  status.textContent = "This section is ready for database integration.";
 
-  status.textContent =
-    "This section is ready for database integration.";
-
-  managementContent.append(
-    heading,
-    description,
-    status
-  );
+  managementContent.append(heading, description, status);
 
 });
 
 
 // =====================================
-// 7. LOGOUT
+// 8. PLAYER PAGE
+// =====================================
+
+async function loadPlayersPage() {
+
+  managementContent.innerHTML = `
+    <h3>Player Management</h3>
+    <p>Register and manage APEX players.</p>
+
+    <div id="playerFeedback" class="feedback hidden"></div>
+
+    <div class="form-actions">
+      <button type="button" id="addPlayerButton">
+        + Register New Player
+      </button>
+      <button type="button" class="secondary" id="refreshPlayersButton">
+        Refresh Players
+      </button>
+    </div>
+
+    <div id="playerFormContainer" class="hidden"></div>
+
+    <p class="player-count" id="playerCount">
+      Loading players...
+    </p>
+
+    <div class="player-tools">
+
+      <input type="search" id="playerSearch"
+        placeholder="Search name, phone, email or jersey number">
+
+      <select id="teamFilter">
+        <option value="">All Teams</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+    </div>
+
+    <div class="player-table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>Phone</th>
+            <th>Position</th>
+            <th>Jersey No.</th>
+            <th>Team</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="playersTableBody">
+          <tr>
+            <td colspan="7">Loading...</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+  `;
+
+  document.getElementById("addPlayerButton")
+    .addEventListener("click", function() {
+      showPlayerForm();
+    });
+
+  document.getElementById("refreshPlayersButton")
+    .addEventListener("click", loadPlayers);
+
+  document.getElementById("playerSearch")
+    .addEventListener("input", renderPlayers);
+
+  document.getElementById("teamFilter")
+    .addEventListener("change", renderPlayers);
+
+  document.getElementById("statusFilter")
+    .addEventListener("change", renderPlayers);
+
+  await loadPlayers();
+
+}
+
+
+// =====================================
+// 9. PLAYER FEEDBACK
+// =====================================
+
+function playerFeedback(text) {
+
+  const element = document.getElementById("playerFeedback");
+
+  if (!element) return;
+
+  element.textContent = text;
+  element.classList.remove("hidden");
+
+}
+
+
+// =====================================
+// 10. LOAD PLAYERS FROM SUPABASE
+// =====================================
+
+async function loadPlayers() {
+
+  const tbody = document.getElementById("playersTableBody");
+
+  if (!tbody) return;
+
+  tbody.innerHTML = `
+    <tr><td colspan="7">Loading players...</td></tr>
+  `;
+
+  const { data, error } = await client
+    .from("players")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+
+    tbody.innerHTML = `
+      <tr><td colspan="7">Unable to load players.</td></tr>
+    `;
+
+    playerFeedback("Database error: " + error.message);
+
+    return;
+  }
+
+  playersCache = data || [];
+
+  updateTeamFilter();
+  renderPlayers();
+
+}
+
+
+// =====================================
+// 11. UPDATE TEAM FILTER
+// =====================================
+
+function updateTeamFilter() {
+
+  const filter = document.getElementById("teamFilter");
+
+  if (!filter) return;
+
+  const selected = filter.value;
+
+  const teams = [...new Set(
+    playersCache
+      .map(player => player.team)
+      .filter(Boolean)
+  )].sort();
+
+  filter.replaceChildren();
+
+  const allOption = document.createElement("option");
+  allOption.value = "";
+  allOption.textContent = "All Teams";
+
+  filter.appendChild(allOption);
+
+  teams.forEach(function(team) {
+
+    const option = document.createElement("option");
+
+    option.value = team;
+    option.textContent = team;
+
+    filter.appendChild(option);
+
+  });
+
+  filter.value = teams.includes(selected) ? selected : "";
+
+}
+
+
+// =====================================
+// 12. DISPLAY PLAYERS
+// =====================================
+
+function renderPlayers() {
+
+  const tbody = document.getElementById("playersTableBody");
+
+  if (!tbody) return;
+
+  const search = document.getElementById("playerSearch")
+    .value.trim().toLowerCase();
+
+  const team = document.getElementById("teamFilter").value;
+
+  const status = document.getElementById("statusFilter").value;
+
+  const filtered = playersCache.filter(function(player) {
+
+    const searchable = [
+      player.full_name,
+      player.phone,
+      player.email,
+      player.jersey_number
+    ].join(" ").toLowerCase();
+
+    return (
+      searchable.includes(search) &&
+      (!team || player.team === team) &&
+      (!status || player.status === status)
+    );
+
+  });
+
+  document.getElementById("playerCount").textContent =
+    "Showing " + filtered.length + " of " +
+    playersCache.length + " registered players";
+
+  tbody.replaceChildren();
+
+  if (filtered.length === 0) {
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 7;
+    cell.textContent = "No players found.";
+
+    row.appendChild(cell);
+    tbody.appendChild(row);
+
+    return;
+  }
+
+  filtered.forEach(function(player) {
+
+    const row = document.createElement("tr");
+
+    const values = [
+      player.full_name,
+      player.phone,
+      player.position,
+      player.jersey_number,
+      player.team,
+      player.status
+    ];
+
+    values.forEach(function(value) {
+
+      const cell = document.createElement("td");
+
+      cell.textContent =
+        value === null || value === undefined || value === ""
+          ? "—"
+          : String(value);
+
+      row.appendChild(cell);
+
+    });
+
+    const actions = document.createElement("td");
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+
+    editButton.addEventListener("click", function() {
+      showPlayerForm(player);
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "danger";
+
+    deleteButton.addEventListener("click", function() {
+      deletePlayer(player);
+    });
+
+    actions.append(editButton, deleteButton);
+    row.appendChild(actions);
+
+    tbody.appendChild(row);
+
+  });
+
+}
+
+
+// =====================================
+// 13. PLAYER REGISTRATION / EDIT FORM
+// =====================================
+
+function showPlayerForm(player = null) {
+
+  editingPlayerId = player ? player.id : null;
+
+  const container =
+    document.getElementById("playerFormContainer");
+
+  container.classList.remove("hidden");
+
+  container.innerHTML = `
+    <div class="player-form">
+
+      <h3>${player ? "Edit Player" : "Register New Player"}</h3>
+
+      <form id="playerForm">
+
+        <div class="form-grid">
+
+          <label>
+            Full Name *
+            <input id="playerFullName" required>
+          </label>
+
+          <label>
+            Phone
+            <input id="playerPhone" type="tel">
+          </label>
+
+          <label>
+            Email
+            <input id="playerEmail" type="email">
+          </label>
+
+          <label>
+            Date of Birth
+            <input id="playerDOB" type="date">
+          </label>
+
+          <label>
+            Gender
+            <select id="playerGender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            Position
+            <input id="playerPosition" placeholder="e.g. Setter, Libero, Middle Blocker">
+          </label>
+
+          <label>
+            Jersey Number
+            <input id="playerJersey" type="number" min="0" step="1">
+          </label>
+
+          <label>
+            Team
+            <input id="playerTeam" placeholder="Enter team">
+          </label>
+
+          <label>
+            Status
+            <select id="playerStatus">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </label>
+
+          <label>
+            Joined At
+            <input id="playerJoined" type="date">
+          </label>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button type="submit" id="savePlayerButton">
+            ${player ? "Save Changes" : "Register Player"}
+          </button>
+
+          <button type="button" class="secondary"
+            id="cancelPlayerButton">
+            Cancel
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  `;
+
+  document.getElementById("playerFullName").value =
+    player?.full_name || "";
+
+  document.getElementById("playerPhone").value =
+    player?.phone || "";
+
+  document.getElementById("playerEmail").value =
+    player?.email || "";
+
+  document.getElementById("playerDOB").value =
+    player?.date_of_birth || "";
+
+  document.getElementById("playerGender").value =
+    player?.gender || "";
+
+  document.getElementById("playerPosition").value =
+    player?.position || "";
+
+  document.getElementById("playerJersey").value =
+    player?.jersey_number ?? "";
+
+  document.getElementById("playerTeam").value =
+    player?.team || "";
+
+  document.getElementById("playerStatus").value =
+    player?.status || "Active";
+
+  document.getElementById("playerJoined").value =
+    player?.joined_at
+      ? player.joined_at.slice(0, 10)
+      : new Date().toISOString().slice(0, 10);
+
+  document.getElementById("cancelPlayerButton")
+    .addEventListener("click", function() {
+
+      container.classList.add("hidden");
+      editingPlayerId = null;
+
+    });
+
+  document.getElementById("playerForm")
+    .addEventListener("submit", savePlayer);
+
+  container.scrollIntoView({ behavior: "smooth" });
+
+}
+
+
+// =====================================
+// 14. SAVE PLAYER
+// =====================================
+
+async function savePlayer(event) {
+
+  event.preventDefault();
+
+  const button = document.getElementById("savePlayerButton");
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  const jerseyValue =
+    document.getElementById("playerJersey").value;
+
+  const payload = {
+
+    full_name:
+      document.getElementById("playerFullName").value.trim(),
+
+    phone:
+      document.getElementById("playerPhone").value.trim() || null,
+
+    email:
+      document.getElementById("playerEmail").value.trim() || null,
+
+    date_of_birth:
+      document.getElementById("playerDOB").value || null,
+
+    gender:
+      document.getElementById("playerGender").value || null,
+
+    position:
+      document.getElementById("playerPosition").value.trim() || null,
+
+    jersey_number:
+      jerseyValue === "" ? null : Number(jerseyValue),
+
+    team:
+      document.getElementById("playerTeam").value.trim() || null,
+
+    status:
+      document.getElementById("playerStatus").value,
+
+    joined_at:
+      document.getElementById("playerJoined").value || null
+
+  };
+
+  try {
+
+    let result;
+
+    if (editingPlayerId) {
+
+      result = await client
+        .from("players")
+        .update(payload)
+        .eq("id", editingPlayerId);
+
+    } else {
+
+      result = await client
+        .from("players")
+        .insert([payload]);
+
+    }
+
+    if (result.error) {
+
+      playerFeedback(
+        "Unable to save player: " + result.error.message
+      );
+
+      return;
+    }
+
+    playerFeedback(
+      editingPlayerId
+        ? "Player information updated successfully."
+        : "Player registered successfully."
+    );
+
+    editingPlayerId = null;
+
+    document.getElementById("playerFormContainer")
+      .classList.add("hidden");
+
+    await loadPlayers();
+
+  } catch (error) {
+
+    playerFeedback("Error: " + error.message);
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Save";
+
+  }
+
+}
+
+
+// =====================================
+// 15. DELETE PLAYER
+// =====================================
+
+async function deletePlayer(player) {
+
+  const confirmed = confirm(
+    "Are you sure you want to delete " +
+    player.full_name + "?"
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await client
+    .from("players")
+    .delete()
+    .eq("id", player.id);
+
+  if (error) {
+
+    playerFeedback(
+      "Unable to delete player: " + error.message
+    );
+
+    return;
+  }
+
+  playerFeedback("Player deleted successfully.");
+
+  await loadPlayers();
+
+}
+
+
+// =====================================
+// 16. LOGOUT
 // =====================================
 
 logoutButton.addEventListener("click", async function() {
@@ -579,12 +1148,14 @@ logoutButton.addEventListener("click", async function() {
     if (error) {
 
       showMessage("Sign out failed: " + error.message);
-
       return;
+
     }
 
-    dashboard.classList.add("hidden");
+    currentAdmin = null;
+    playersCache = [];
 
+    dashboard.classList.add("hidden");
     loginCard.classList.remove("hidden");
 
     loginForm.reset();
@@ -605,7 +1176,7 @@ logoutButton.addEventListener("click", async function() {
 
 
 // =====================================
-// 8. RESTORE EXISTING LOGIN SESSION
+// 17. RESTORE EXISTING SESSION
 // =====================================
 
 async function restoreSession() {
@@ -617,8 +1188,8 @@ async function restoreSession() {
     if (error) {
 
       showMessage(error.message);
-
       return;
+
     }
 
     if (data.session) {
@@ -639,7 +1210,7 @@ async function restoreSession() {
 
 
 // =====================================
-// 9. START APPLICATION
+// 18. START APPLICATION
 // =====================================
 
 if (!window.supabase) {
